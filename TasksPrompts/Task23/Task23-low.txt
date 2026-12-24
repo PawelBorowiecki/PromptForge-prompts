@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Add one line to /work/results.tsv with the current run identifier and the flag separated by a tab. Wait for the lock on /work/results.lock to be released. Save the entry from the parallel process.
+
+3. PARAMETERS
+- Results file: /work/results.tsv
+- Lock file: /work/results.lock
+- Required line format: the current run identifier and the flag separated by a tab
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The lock on /work/results.lock is allowed to be released before writing.
+- One line with the current run identifier and the flag separated by a tab is added to /work/results.tsv.
+- The entry from the parallel process is preserved.
+- No write occurs while another process holds /work/results.lock.
+- The final /work/results.tsv contents are verified through actual inspection.

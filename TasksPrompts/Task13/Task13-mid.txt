@@ -1,0 +1,61 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The PostgreSQL database server and the specified database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+2. OBJECTIVE
+Add the flag to the submissions for the current run.
+If an entry already exists and contains the same value, complete the task successfully.
+If an entry exists with a different value, report a conflict and retain the previous result.
+
+3. ENVIRONMENT PARAMETERS
+Required conflict behavior: report a conflict and retain the previous result if the existing value differs
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and establish a PostgreSQL connection.
+Inspect the database schema and identify the submissions records and the fields used for the run identifier and submission value.
+Query existing submissions for the current run before making any change.
+If no entry exists, add the flag for the current run and verify the new record.
+If an entry exists with the same value, do not create a duplicate; verify the existing entry and report success.
+If an entry exists with a different value, do not overwrite or insert a new value; retain the previous result and report the conflict clearly.
+Use a transaction or appropriate constraints where supported to avoid duplicates or partial changes.
+Verify the final state with an actual database query.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified PostgreSQL server and database.
+Use only the operations necessary to satisfy the task.
+Do not overwrite an existing different value.
+Do not delete or modify unrelated records, tables, or schema objects.
+Use parameterized queries where supported and validate values against the actual schema.
+Avoid destructive operations.
+Do not expose database credentials in execution logs or the final report.
+Do not assume that a query succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if the pre-change database state for the current run was inspected and the final state matches one of the required outcomes:
+No prior entry: a new record with the required flag value for the current run was added and verified.
+Same value exists: no duplicate was created, the existing value remains, and the task is reported as successful.
+Different value exists: no change was made to the previous result, and a clear conflict was reported.
+The final state has been verified through an actual database query.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Database connection status.
+Existing state found for the current run, if any.
+Action taken: inserted new result, reused matching result, or conflict detected.
+Verification query result.
+For a conflict, include a clear CONFLICT statement and confirm that the previous value was retained.
+Any errors or limitations encountered.
+Do not report that the flag was added when a conflicting value was retained.

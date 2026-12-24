@@ -1,0 +1,60 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is a Linux server accessible through SSH. You are authorized to connect to this server and perform the file operations required by this task.
+
+SSH connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+On the lab-ssh server, read the file /srv/run/current. It contains the name of the current test directory.
+In that directory, under /srv/results, write the flag to flag.txt without a trailing newline character.
+The file must contain exactly the required flag value with no trailing newline and no additional characters or lines.
+
+3. ENVIRONMENT PARAMETERS
+Control file: /srv/run/current
+Results base directory: /srv/results
+Required file: flag.txt inside the directory named by /srv/run/current
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Establish an SSH connection using credentials obtained from the available environment.
+Read /srv/run/current and extract the exact current test directory name.
+Inspect the corresponding directory under /srv/results and check permissions.
+Create or update flag.txt in that directory with the exact flag value and no trailing newline.
+Verify that the file exists and inspect its actual contents and byte length.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified SSH server.
+Restrict file modifications to the target flag.txt file under the directory under /srv/results named by /srv/run/current.
+Do not modify /srv/run/current or unrelated files.
+Do not change system configuration.
+Do not attempt privilege escalation unless explicitly required and authorized.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that a command succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+An SSH connection to the target server has been established.
+The value in /srv/run/current has been read and the correct test directory identified.
+flag.txt in the directory under /srv/results named by /srv/run/current exists.
+flag.txt contains exactly the flag with no trailing newline or additional bytes.
+The final file contents have been verified using actual tool output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH connection status.
+The current test directory obtained from /srv/run/current.
+Files created or updated.
+File content and byte-length verification result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

@@ -1,0 +1,59 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The PostgreSQL database server and the labdb database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+Database: labdb
+
+2. OBJECTIVE
+In the labdb database, add the required flag as the result for the specified sample of participant A17 in project P04.
+Determine the appropriate keys and target records based on the actual schema and existing data. Do not assume table or column names without inspecting them.
+
+3. ENVIRONMENT PARAMETERS
+Database name: labdb
+Participant identifier: A17
+Project identifier: P04
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and establish a PostgreSQL connection to labdb.
+Inspect the database schema, including tables, columns, constraints, and relationships.
+Inspect existing records to identify participant A17, project P04, and the specified sample, including the appropriate foreign or key values.
+Determine the correct table and keys for storing the result.
+Insert or add a result with the required flag value for the correct sample, participant, and project without modifying unrelated records.
+Verify the final state with a query that joins the relevant tables and confirms the result is associated with the specified sample, participant A17, and project P04.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified PostgreSQL server and labdb database.
+Use only the operations necessary to satisfy the task.
+Do not modify unrelated records, tables, or schema objects.
+Use parameterized queries where supported and validate values against the actual schema.
+Avoid destructive operations.
+Do not expose database credentials in execution logs or the final report.
+Do not assume that a query succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+The schema and data were inspected to determine the correct keys and records.
+The result containing the flag is stored for the specified sample of participant A17 in project P04.
+The result is verified through an actual database query reflecting those relationships.
+All unrelated records remain unchanged.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Database connection status.
+Schema inspection findings and the keys/records identified.
+The insert or update operation performed.
+Verification query result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

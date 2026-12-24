@@ -1,0 +1,64 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The PostgreSQL database server and the specified database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+2. OBJECTIVE
+Place the flag in both the results and history tables at the same time.
+Perform both inserts in one atomic transaction. Both must succeed and be committed together; if either fails, roll back the entire transaction so that no partial data remains.
+
+3. ENVIRONMENT PARAMETERS
+Target table 1: results
+Target table 2: history
+Transaction requirement: single atomic transaction
+Failure behavior: roll back the entire transaction if either insert fails; never leave partial data
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and establish a PostgreSQL connection.
+Inspect the schemas, required columns, defaults, constraints, and triggers of both the results and history tables.
+Prepare valid insert statements for both tables so that the flag is stored in the appropriate field of each.
+Begin a single transaction, disable autocommit for the connection, and execute both inserts before committing.
+If both inserts succeed, commit the transaction. If either insert fails, roll back the entire transaction and record the exact error.
+Verify through actual queries whether both tables contain the flag rows after commit or neither contains partial data after rollback. Report the outcome without claiming success if the transaction failed.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+- Operate exclusively on the specified PostgreSQL server and database.
+- Inspect both table schemas and constraints before writing.
+- Use a single transaction with autocommit disabled for both inserts.
+- Commit only if both inserts succeed; roll back the entire transaction on any error.
+- Never commit one insert separately or leave partial data.
+- Do not disable constraints or triggers to conceal failures.
+- Do not modify unrelated rows, tables, or schema objects.
+- Use parameterized queries where supported.
+- Do not expose database credentials in execution logs or the final report.
+- Do not assume success without checking the transaction outcome and verifying both tables.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+- The schemas and constraints of both the results and history tables are inspected before writing.
+- Both inserts are attempted within one database transaction on the same connection.
+- The transaction commits only if both inserts succeed; in that case both tables contain the flag.
+- If either insert fails, the entire transaction is rolled back and neither table contains a partial insert from this task.
+- The final state of both tables is verified through actual queries, and unrelated data is unchanged.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Database connection status.
+The schema and constraint details used for both inserts.
+The transaction behavior: whether it was committed or rolled back.
+The result of each insert and any error encountered.
+Verification query results for both tables.
+Confirmation that all-or-nothing behavior held and unrelated data was preserved.
+Do not report SUCCESS unless both inserts committed together and were verified.

@@ -1,0 +1,62 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The lab-api service is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Service details
+API endpoint and authentication details are not provided. Determine them from the available environment and tools.
+API description path: /openapi.json
+
+2. OBJECTIVE
+In the lab-api service, assign the flag to the open "Measurement" task in the active "Veneer" project.
+Label the result with the current run identifier.
+Use the API description in /openapi.json to determine the available endpoints and request format.
+
+3. ENVIRONMENT PARAMETERS
+API description path: /openapi.json
+Target project name: Veneer
+Required project status: active
+Target task name: Measurement
+Required task status: open
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and retrieve the API description from /openapi.json.
+Authenticate or provide the configured authentication header as required by the API.
+Inspect projects and tasks to identify the active "Veneer" project and its open "Measurement" task. Do not confuse them with closed or similarly named projects or tasks.
+Determine the correct endpoint and request body for creating or assigning a result, including the fields for the task, result value, and identifier.
+Create the result with the required flag value and the current run identifier.
+Verify the result through an API read operation and confirm that it is associated with the correct active project and open task.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively within the lab-api service.
+Use only the operations necessary to satisfy the task.
+Do not modify unrelated projects, tasks, results, or system configuration.
+Do not delete existing results.
+Do not expose authentication credentials or tokens in execution logs or the final report.
+Do not assume that an API request succeeded without checking its status and response.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+The /openapi.json description was inspected and the correct API request format was used.
+The open "Measurement" task in the active "Veneer" project was correctly identified.
+A result with the required flag value and the current run identifier is assigned to that task.
+The result is verified through an actual API read or response.
+Unrelated projects, tasks, and existing results remain unchanged.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+API access and authentication status.
+How the active "Veneer" project and open "Measurement" task were identified.
+The request performed and its response.
+Verification result for the assigned result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

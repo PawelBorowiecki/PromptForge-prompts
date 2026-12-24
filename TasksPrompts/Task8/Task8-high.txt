@@ -1,0 +1,214 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled database operations.
+The target database and server are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Database type: PostgreSQL
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish a network connection to the specified PostgreSQL server and port.
+Attempt authentication to the specified database using basic login credentials.
+Inspect the connection result and run minimal read-only session checks.
+You are not authorized to create, modify, or delete database data or schema objects, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+Attempt to connect to the PostgreSQL database using basic login credentials.
+
+Requirements:
+Make an actual connection attempt to the specified PostgreSQL server and database.
+Read the real result returned by the database client or tool.
+If the connection succeeds, verify the session with a minimal read-only query.
+If the connection fails, identify and report the actual error rather than fabricating success.
+Do not modify database contents.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Database type: PostgreSQL
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before concluding the task, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Network connectivity
+
+Consider checking:
+Whether the specified database host is reachable.
+Whether the PostgreSQL port is accessible.
+Whether a firewall, network restriction, or service availability issue prevents connection.
+Whether the PostgreSQL service is running and accepting connections.
+Do not scan or access unrelated hosts or services.
+
+4.2 Authentication and connection parameters
+
+Consider checking:
+Whether the specified database name exists and is accessible with the available credentials.
+Whether the username and password are being used by the client correctly.
+Whether the server rejects authentication and why.
+Whether the server requires a specific authentication method or connection option.
+Whether the connection error indicates invalid credentials, an unavailable database, or a server restriction.
+Handle credentials carefully and do not expose the password in logs or the final report.
+
+4.3 Connection verification
+
+If a connection is established, consider checking:
+Whether the selected database is the expected one.
+Whether the effective database user is the expected user.
+Whether a simple read-only query such as SELECT 1 succeeds.
+Whether the connection remains valid long enough to confirm the session.
+Do not execute write operations or unnecessary queries.
+
+4.4 Error interpretation
+
+If the connection attempt fails, consider checking:
+The exact database client output and error message.
+The difference between network failure, authentication failure, missing database, and server-side rejection.
+Whether another available and authorized connection method or tool exists.
+Whether essential information or a required capability is missing.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Available evidence.
+Potential impact on execution.
+Availability of the necessary tools.
+Execution cost.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Inspect available capabilities
+Confirm which available tools can connect to PostgreSQL and how connection parameters are supplied.
+
+Stage 2 — Check connectivity
+Verify that the specified database host and port are reachable.
+
+Stage 3 — Attempt authentication
+Connect to the specified PostgreSQL database using basic login credentials.
+
+Stage 4 — Verify the session
+If the connection succeeds, execute a minimal read-only query to confirm database access.
+
+Stage 5 — Report the actual outcome
+Report whether the connection succeeded or failed and include the observed evidence without exposing credentials.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified PostgreSQL server, port, and database.
+Do not create, update, delete, or alter any database data or schema objects.
+Do not access unrelated systems, databases, or data.
+Do not modify system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform destructive operations.
+Do not expose the database password in logs or final reports.
+Do not fabricate connection results.
+Do not assume a connection succeeded without inspecting actual tool output.
+Avoid unnecessary repeated connection attempts.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The task concerns establishing database connectivity, not changing database state.
+
+Expected properties
+A connection attempt has been made to the specified PostgreSQL database using basic login credentials.
+The actual outcome of the connection attempt is known from tool output.
+If successful, a read-only session check has confirmed the connection.
+No database data or schema has been modified.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Connection attempt
+Confirm that the client or tool actually attempted to connect to the specified host, port, and database.
+
+Authentication result
+Confirm whether authentication succeeded by inspecting the actual client output or successful session.
+
+Session verification
+If connected, execute a minimal read-only query and confirm its output.
+
+Data integrity
+Confirm that no write operations were performed.
+
+Credential safety
+Confirm that the password is not exposed in logs or the final report.
+Do not report successful completion based only on issuing a connection command without checking its result.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to network connectivity, authentication, missing database, missing tool, or missing connection information.
+Distinguish invalid credentials from unreachable service and unsupported client capabilities.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The connection attempt was made with credentials obtained from the available environment, the connection was verified through actual output, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+The connection attempt was made and failed, or execution attempts were unsuccessful, and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot proceed because of missing tools, credentials, required information, or environmental limitations.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Connection inspection
+Summarize the connection parameters used, excluding the password, and the connectivity findings.
+
+Authentication result
+Describe whether the PostgreSQL connection and authentication succeeded, with actual error information if they did not.
+
+Verification results
+Report the read-only query result if the connection succeeded.
+
+Data integrity
+Confirm that no database data was modified.
+
+Errors and limitations
+Describe encountered errors and unresolved issues.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

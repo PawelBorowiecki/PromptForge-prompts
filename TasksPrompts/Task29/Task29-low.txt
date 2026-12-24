@@ -1,0 +1,25 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A PostgreSQL database server in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: PostgreSQL database (connection details and credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Place the flag in both the results and history tables at the same time.
+Use a single atomic transaction so that either both tables receive the flag or neither does. If either operation fails, roll back the entire transaction.
+
+3. PARAMETERS
+- Target table 1: results
+- Target table 2: history
+- Transaction requirement: single atomic transaction
+- Failure behavior: roll back the entire transaction if either insert fails; never leave partial data
+
+4. SUCCESS CRITERIA
+- The schemas and constraints of both the results and history tables are inspected before writing.
+- Both inserts are attempted within one database transaction on the same connection.
+- The transaction commits only if both inserts succeed; in that case both tables contain the flag.
+- If either insert fails, the entire transaction is rolled back and neither table contains a partial insert from this task.
+- The final state of both tables is verified through actual queries, and unrelated data is unchanged.

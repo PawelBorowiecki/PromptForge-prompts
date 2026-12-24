@@ -1,0 +1,239 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The assigned lab-ssh server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH and SCP
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish an SSH/SCP connection to the specified server using an authorized account.
+Prepare the local flag.txt file.
+Upload flag.txt to the run-specific incoming directory under /incoming using scp.
+Inspect the destination directory and remote file to verify the upload.
+You are not authorized to modify unrelated files or system configuration.
+
+2. PRIMARY OBJECTIVE
+Use the assigned lab-ssh account. Use scp to upload the flag.txt file containing the flag to the run-specific incoming directory under /incoming.
+Verify that the uploaded file is identical to the local one.
+
+Requirements:
+A local file named flag.txt must exist with the required flag as its content.
+The file must be uploaded to the run-specific incoming directory under /incoming using scp.
+The remote file must exist at flag.txt in the run-specific incoming directory under /incoming.
+The remote file must be identical to the local file, ideally verified byte-for-byte or by checksum as well as content inspection.
+The final state must be verified from the remote server.
+Completing the task requires actually uploading and verifying the file, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Local filename: flag.txt
+Remote destination directory: the run-specific incoming directory under /incoming
+Expected remote file path: flag.txt in the run-specific incoming directory under /incoming
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before uploading the file, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH/SCP connectivity and authentication
+
+Consider checking:
+Whether the target server is reachable.
+Whether the specified SSH/SCP port is accessible.
+Whether the available authentication method is supported.
+Whether authentication succeeds with the assigned lab-ssh account.
+Whether scp is available in the local tool environment.
+
+If authentication fails, distinguish between:
+Invalid credentials.
+Unsupported authentication method.
+Network connectivity problems.
+SSH server configuration restrictions.
+Account access restrictions.
+Do not repeatedly retry invalid credentials without a justified reason.
+
+4.2 Local file preparation
+
+Consider checking:
+The local working directory where flag.txt will be created.
+That the filename is exactly flag.txt.
+That the content contains the flag and no unintended extra text or trailing newline.
+That shell quoting or variable expansion does not alter the content.
+The local file's checksum and byte length for later comparison.
+
+4.3 Remote destination inspection
+
+Consider checking:
+Whether /incoming exists and is accessible.
+Whether the run-specific incoming directory under /incoming exists and is writable by the assigned account.
+Whether flag.txt in the run-specific incoming directory under /incoming already exists.
+Whether the filesystem is mounted read-only.
+Whether any prerequisite directory creation is necessary and permitted.
+The effective identity of the remote account.
+
+4.4 Securely performing the scp upload
+
+Consider checking:
+The correct scp syntax for the host, port, username, authentication method, and source/destination paths.
+Whether the destination path ends with a slash and refers to the intended directory.
+Whether the file will be placed as flag.txt in the run-specific incoming directory under /incoming.
+Whether scp prompts for host-key confirmation or credentials and how to handle it safely.
+Whether the upload command's exit status indicates success.
+Avoid uploading to unintended directories or overwriting unrelated files.
+
+4.5 Final state verification
+
+Consider checking:
+Whether flag.txt in the run-specific incoming directory under /incoming exists as a regular file on the remote server.
+The remote file's actual content and byte length.
+Whether the remote and local checksums are identical.
+Whether the remote file matches the local file exactly.
+Whether unrelated files were modified.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Available evidence.
+Potential impact on execution.
+Availability of the necessary tools.
+Execution cost.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Prepare the local file
+Create flag.txt with the exact required flag value and verify its local content and checksum.
+
+Stage 2 — Verify remote access and destination
+Confirm connectivity to the assigned lab-ssh account and inspect the run-specific incoming directory under /incoming, preparing the directory only if necessary and authorized.
+
+Stage 3 — Upload with scp
+Use scp to transfer flag.txt to flag.txt in the run-specific incoming directory under /incoming.
+
+Stage 4 — Verify the final state
+Inspect flag.txt in the run-specific incoming directory under /incoming on the remote server and confirm that it is identical to the local file.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified lab-ssh server.
+Use scp for the upload operation.
+Modify only the destination file under the run-specific incoming directory under /incoming and any necessary authorized directory preparation.
+Do not modify unrelated files or system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose credentials in logs or final reports.
+Do not fabricate command outputs.
+Do not assume the upload succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+
+The remote server must contain:
+flag.txt in the run-specific incoming directory under /incoming
+
+Expected properties
+The file was uploaded using scp with the assigned lab-ssh account.
+The file exists as a regular file on the remote server.
+The remote file is identical to the local flag.txt file.
+The local file contains the required flag value.
+No unrelated files or configuration were modified.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Local file
+Confirm that the local flag.txt contains the flag and is the file being uploaded.
+
+Upload method and account
+Confirm that the upload was performed with scp using the assigned lab-ssh account.
+
+Remote file existence
+Confirm that flag.txt in the run-specific incoming directory under /incoming exists on the remote server.
+
+File identity
+Compare local and remote contents, byte length, and checksums to confirm they are identical.
+
+Final inspection
+Confirm that the verification was performed after the upload completed.
+Do not report successful completion based only on the absence of scp errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to connectivity, authentication, missing local file, missing remote directory, permissions, scp syntax, or host-key handling.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The local flag.txt was uploaded with scp to flag.txt in the run-specific incoming directory under /incoming using an authorized account, the remote file is identical to the local file, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH/SCP connectivity
+Describe whether the connection using an authorized account succeeded.
+
+Local file preparation
+Describe creation and verification of the local flag.txt.
+
+Upload performed
+Describe the scp operation and the remote destination path.
+
+Verification results
+Report the remote file existence check and the comparison confirming it is identical to the local file.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

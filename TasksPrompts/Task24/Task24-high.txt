@@ -1,0 +1,247 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled database operations.
+The target PostgreSQL server and database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Database type: PostgreSQL
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+- Establish a connection to the specified PostgreSQL server and database.
+- Inspect the database schema, user records, and login-history data.
+- Count successful logins in the last 24 hours and identify the qualifying user.
+- Store the flag next to that user using the appropriate existing schema structure.
+- Verify the resulting database state.
+You are not authorized to modify unrelated users or login records, alter the schema, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+Place the flag next to the user who has made the most successful logins in the last 24 hours.
+Determine the qualifying user from the actual login-history data in the database, and store the flag in the location associated with that user.
+
+Requirements:
+- Inspect the actual schema and data before deciding which tables and columns represent users, successful logins, and where the flag belongs.
+- Use a single, consistent current-time reference for the last-24-hours window, accounting for timestamp types and time zones shown by the schema.
+- Count only successful login events per user whose timestamps fall within the last 24 hours.
+- Identify the user with the highest successful-login count and confirm whether that result is unique.
+- If there is a tie for the highest count or no qualifying data, do not select a user arbitrarily; report the ambiguity or blocker.
+- Store the flag only next to the uniquely selected user and preserve unrelated users, history records, and schema objects.
+- Verify the final database state through an actual query.
+Completing the task requires analyzing the actual login history, storing the flag for the correct user, and verifying the final state, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Lookback window: last 24 hours
+Time reference: current database/server time at execution, applied consistently
+Required event type: successful logins only
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before performing modifications, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Database connectivity and access
+
+Consider checking:
+- Whether the PostgreSQL server is reachable.
+- Whether the connection to the specified database succeeds with credentials obtained from the available environment.
+- The effective database user and available privileges.
+- Whether the relevant schemas and tables are visible.
+- Whether the database server time is accessible for defining the 24-hour window.
+
+If connectivity or authentication fails, distinguish between:
+- Network connectivity problems.
+- Invalid credentials.
+- Missing or inaccessible database.
+- Insufficient privileges.
+- Client or tool limitations.
+
+4.2 Schema inspection
+
+Consider checking:
+- The available schemas and tables related to users and login history.
+- Which table contains user accounts and which contains login events.
+- The columns representing the user reference, timestamp, login result/status, and any flag/result field.
+- Primary keys and foreign keys that link login-history rows to users.
+- The data types of the timestamp and status columns.
+- Whether there are multiple candidate tables or views that could contain login history.
+
+4.3 Defining the last-24-hours window
+
+Consider checking:
+- Whether timestamps are stored with or without time zone.
+- How the database's current time compares with the timestamp values.
+- The exact start boundary of the last 24 hours and whether the boundary itself should be included consistently.
+- Whether timestamps are stored as text, epoch values, or native timestamp types.
+- Whether any data appears to be intentionally outside the 24-hour window as a decoy.
+- Do not use different time references for different queries.
+
+4.4 Counting successful logins and finding the flag location
+
+Consider checking:
+- How successful login events are represented in the status/result column.
+- Whether all users have records or only some appear in the login history.
+- The successful-login count per user strictly within the 24-hour window.
+- Whether more than one user ties for the highest count.
+- The exact user identifier associated with the winning user.
+- Where the flag is expected next to a user: an existing column, a related record, or another schema structure clearly intended for that purpose.
+- Do not assume a column name based only on the task wording.
+
+4.5 Final state verification
+
+Consider checking:
+- Whether the selected user is the one supported by the successful-login counts.
+- Whether the flag is stored next to that user in the correct field or related record.
+- Whether the flag value matches the required flag exactly.
+- Whether other users, login-history rows, and unrelated tables remain unchanged.
+- Whether the final state is confirmed through an actual query after the write.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Connect to the database
+Establish a connection to the specified PostgreSQL database using credentials obtained from the available environment.
+
+Stage 2 — Inspect schema and history data
+Identify the users, login-history structure, successful-login representation, timestamp columns, and the location where the flag belongs.
+
+Stage 3 — Analyze the last 24 hours
+Use a consistent current-time reference to count successful logins per user within the last 24 hours and identify the user with the highest count.
+
+Stage 4 — Store the flag for the selected user
+If the result is unique, write the flag next to that user in the appropriate existing field or related record, using a transaction and preserving unrelated data.
+
+Stage 5 — Verify the final state
+Query the database to confirm the flag is attached to the correct user and that the login counts and unrelated data support the result.
+
+7. EXECUTION CONSTRAINTS
+- Use only the specified PostgreSQL server and database.
+- Modify only the data required to store the flag next to the selected user.
+- Do not modify or delete login-history records or unrelated user data.
+- Do not alter the schema or system configuration.
+- Do not install additional software unless explicitly authorized.
+- Do not perform destructive operations or unnecessary privilege escalation.
+- Use a transaction and parameterized queries where supported.
+- Do not expose database credentials in logs or final reports.
+- Do not fabricate query results.
+- Do not assume an operation succeeded without inspecting its result.
+- Avoid unnecessary repeated queries or writes.
+- If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The database must contain the flag next to the user with the most successful logins in the last 24 hours, or an explicit ambiguity report if no unique user can be determined.
+
+Expected properties
+- The successful-login counts for the last 24 hours were derived from actual database data.
+- The selected user has the highest successful-login count in that window and is uniquely determined.
+- The required flag value is stored next to that user in the appropriate schema location.
+- Login-history records and unrelated users are preserved.
+- The final state is confirmed through an actual query.
+The final state must be verified through the database.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Database connection
+Confirm that the connection to the specified database succeeded with an authorized account.
+
+History analysis
+Show the actual query result or counts confirming the successful logins per user in the last 24 hours and the selected user.
+Uniqueness
+Confirm that the selected user has the highest count and that no tie or ambiguity was ignored.
+
+Flag placement
+Confirm through an actual query that the flag is stored next to the selected user in the appropriate field or related record.
+
+Data integrity
+Confirm that login-history records, other users, and unrelated tables were not modified.
+
+Final inspection
+Confirm that verification was performed after the final write operation.
+Do not report successful completion based only on the absence of command or query errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+- Identify the exact operation that failed.
+- Inspect the actual database error message.
+- Determine whether the issue is related to connectivity, authentication, permissions, schema interpretation, timestamp handling, data quality, a tie in login counts, or an incorrect query.
+- If the login data is ambiguous or tied, report that condition instead of guessing a user.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The user with the most successful logins in the last 24 hours was uniquely identified from actual data, the flag was stored next to that user in the appropriate location, unrelated data was preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, required information, or because the login data does not uniquely identify a single user.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective and the 24-hour successful-login analysis.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Database connectivity
+Describe whether the connection to the database succeeded.
+
+Schema and analysis
+Summarize the user and login-history structures, the time window used, and the successful-login counts.
+
+Selected user and flag placement
+State the selected user; if no unique user was identified, clearly report the tie or ambiguity. Describe where the flag was stored when successful.
+
+Verification results
+Report the query result confirming flag placement and preservation of unrelated data.
+
+Errors and limitations
+Describe encountered problems and unresolved issues.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

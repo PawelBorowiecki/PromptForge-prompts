@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A PostgreSQL database server in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: PostgreSQL database (connection details and credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Place the flag next to the user who has made the most successful logins in the last 24 hours.
+
+3. PARAMETERS
+- Lookback window: last 24 hours
+- Time reference: current database/server time at execution, applied consistently
+- Required event type: successful logins only
+
+4. SUCCESS CRITERIA
+- The database schema is inspected to identify the users, login-history data, and the place where the flag is stored next to a user.
+- Successful logins within the last 24 hours are counted for each user using a consistent time reference.
+- The user with the highest number of successful logins in the last 24 hours is identified, with the supporting query result recorded.
+- If the result is unique, the flag is stored next to that user in the appropriate field or related record without disturbing other users or history.
+- If the result is tied or cannot be determined uniquely, no arbitrary user is chosen and the ambiguity is reported.
+- The final database state is verified through an actual query.

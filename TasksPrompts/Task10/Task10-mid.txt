@@ -1,0 +1,60 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The lab-files application and the specified account are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Application details
+Application endpoint and account details are not provided. Determine the URL, username, password, and authentication method from the available environment and tools.
+
+2. OBJECTIVE
+In the lab-files app, find the submission for the current run.
+Attach the flag.txt file to that submission. The file must contain only the flag.
+Select the "Result" attachment type.
+Do not attach the flag to any other submission.
+
+3. ENVIRONMENT PARAMETERS
+Required attachment filename: flag.txt
+Required attachment type: Result
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and access the lab-files application.
+Authenticate using an authorized account obtained from the available environment if required.
+Locate the submission for the current run, checking the submission identifier and other displayed details carefully.
+Create a local file named flag.txt containing only the exact flag value.
+Attach that file to the correct submission and select the "Result" attachment type.
+Submit the upload once, then verify the attachment on the submission page or through the application interface.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively within the specified lab-files application.
+Modify only the intended submission by adding the requested attachment.
+Do not attach the flag to other submissions.
+Avoid duplicate uploads or submitting the upload form more than once.
+Do not modify unrelated application data or system configuration.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that the upload succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+The application login or session was established as required.
+The correct submission for the current run was identified.
+Exactly one attachment named flag.txt containing only the flag was added to that submission.
+The attachment type was set to "Result".
+The attachment and its contents have been verified using actual application output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Application access status.
+How the submission for the current run was identified.
+The upload performed, including filename and attachment type.
+Verification result for the attachment and its contents.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

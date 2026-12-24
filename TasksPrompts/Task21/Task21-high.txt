@@ -1,0 +1,253 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The target server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish an SSH connection to the specified server.
+Read /lab/auth.tsv and /lab/minute.
+Analyze authentication records and create the requested output file under /results.
+Inspect the output file to verify its contents.
+You are not authorized to modify the input files, unrelated files, or system configuration.
+
+2. PRIMARY OBJECTIVE
+In /lab/auth.tsv, find the account with the highest number of failed login attempts in the UTC minute specified in /lab/minute. Save the flag to flag.txt in the results directory under /results named after the identified account.
+
+Requirements:
+Read /lab/minute and interpret the specified minute correctly as a UTC minute.
+Inspect /lab/auth.tsv to understand its structure and timestamp format.
+Count only failed login attempts for accounts within that specified UTC minute.
+Identify the account with the highest failed-login count in that minute.
+Create the flag.txt file in the results directory for the identified account containing the required flag value.
+Do not modify /lab/auth.tsv or /lab/minute.
+The final file must be verified from the remote server.
+Completing the task requires actually analyzing the data and creating the file, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Authentication log file: /lab/auth.tsv
+UTC minute specification file: /lab/minute
+Results base directory: /results
+Required output file: the flag.txt file in the results directory for the identified account
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume the log schema, timestamp format, or minute format without inspecting the actual files.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before writing the output file, consider inspecting the following aspects of the remote environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH connectivity and authentication
+
+Consider checking:
+Whether the SSH server is reachable.
+Whether the specified SSH port is accessible.
+Whether the available authentication method is supported.
+Whether authentication succeeds.
+Whether the remote account has an active shell.
+
+If authentication fails, distinguish between:
+Invalid credentials.
+Unsupported authentication method.
+Network connectivity problems.
+SSH server configuration restrictions.
+Account access restrictions.
+Do not repeatedly retry invalid credentials without a justified reason.
+
+4.2 Reading the UTC minute specification
+
+Consider checking:
+Whether /lab/minute exists and is readable.
+The exact content and format of the minute value.
+Whether the value specifies a UTC minute directly or includes a timezone marker.
+Whether whitespace or newline characters affect parsing.
+The exact start and end boundaries of the specified minute in UTC.
+Do not assume a timezone or timestamp format without inspecting the file.
+
+4.3 Understanding /lab/auth.tsv
+
+Consider checking:
+The column delimiter and header row, if any.
+Which column contains the timestamp, account name, and login status/result.
+The timestamp format, including timezone offsets, Z suffix, or epoch values.
+How failed login attempts are represented.
+How successful login attempts or other events are represented.
+Whether account names differ by case or whitespace.
+Do not assume column positions without inspecting the file.
+
+4.4 Calculating failed attempts in the UTC minute
+
+Consider checking:
+That all timestamps are normalized to UTC before filtering.
+That events are included only when they fall within the specified UTC minute.
+Which accounts have failed login attempts in that minute.
+The count of failed attempts for each account.
+Whether any other events could be mistaken for failed logins.
+Whether there is a unique account with the highest failed-login count.
+Do not count unrelated minutes or non-failed events.
+
+4.5 Creating and verifying the output file
+
+Consider checking:
+Whether /results exists and is accessible.
+Whether the results directory for the identified account already exists.
+Whether the authenticated user can create the directory if necessary and permitted.
+Whether the flag.txt file in the results directory for the identified account already exists.
+The exact path and case of the account directory.
+The actual contents of the output file after writing.
+Whether unrelated files were modified.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Establish connectivity
+Connect to the specified SSH server using authentication details obtained from the available environment.
+
+Stage 2 — Read the minute specification
+Read /lab/minute and determine the exact UTC minute boundaries.
+
+Stage 3 — Analyze authentication records
+Inspect /lab/auth.tsv, normalize timestamps to UTC, filter to the specified minute, and count failed login attempts per account.
+
+Stage 4 — Identify the account and write the flag
+Select the account with the highest failed-login count and create the flag.txt file in the results directory for the identified account containing the flag.
+
+Stage 5 — Verify the final state
+Confirm the selected account and inspect the actual output file contents.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified SSH server.
+Restrict file modifications to the flag.txt file in the results directory for the identified account and any necessary authorized directory creation.
+Do not modify /lab/auth.tsv, /lab/minute, or unrelated files.
+Do not modify system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose credentials in logs or final reports.
+Do not fabricate command outputs.
+Do not assume an operation succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+
+The remote server must contain:
+The flag.txt file in the results directory for the identified account
+The account directory is named after the account with the highest number of failed login attempts in the UTC minute specified by /lab/minute.
+
+Expected properties
+The correct UTC minute was interpreted from /lab/minute.
+The failed-login counts were derived from actual records in /lab/auth.tsv.
+The selected account has the highest failed-login count in that minute.
+The output file contains the required flag value.
+No unrelated files were modified.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+SSH access
+Confirm that the SSH connection was established with the specified account.
+
+Minute and analysis
+Confirm the UTC minute read from /lab/minute and show the evidence from /lab/auth.tsv identifying the selected account and its failed-login count.
+
+File existence
+Confirm that the flag.txt file in the results directory for the identified account exists at the required path.
+
+Flag content
+Inspect the actual file contents and compare them with the required flag value.
+
+Scope integrity
+Confirm that /lab/auth.tsv, /lab/minute, and unrelated files were unchanged.
+
+Final inspection
+Confirm that the verification was performed after the final write operation.
+Do not report successful completion based only on the absence of command errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to connectivity, authentication, permissions, timestamp parsing, UTC conversion, account selection, directory creation, or incorrect input.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The correct account was identified from /lab/auth.tsv for the UTC minute specified in /lab/minute, the flag.txt file in the results directory for the identified account contains the flag, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH connectivity
+Describe whether the SSH connection was successfully established.
+
+Analysis performed
+Describe the UTC minute used, the relevant failed-login counts, and how the selected account was determined.
+
+File created
+List the actual output path and operation performed.
+
+Verification results
+Report file existence and exact content verification.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

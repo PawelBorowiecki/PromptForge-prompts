@@ -1,0 +1,247 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The target server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish an SSH connection to the specified server.
+Inspect /work/results.tsv and /work/results.lock.
+Wait for the lock to be released and append the requested line to /work/results.tsv.
+Inspect the final file to verify the result.
+You are not authorized to remove another process's lock, overwrite existing entries, modify unrelated files, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+Add one line to /work/results.tsv containing the current run identifier and the flag separated by a tab.
+Wait for the lock on /work/results.lock to be released.
+Save the entry from the parallel process.
+
+Requirements:
+The new line must contain the current run identifier, a single tab character, and the flag.
+The line must be added to /work/results.tsv without overwriting existing content.
+The lock on /work/results.lock must be released before the write is performed.
+Existing entries, including the entry from the parallel process, must be preserved.
+The final file must be verified from the remote server.
+Completing the task requires coordinating with the lock and actually adding the line, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Results file: /work/results.tsv
+Lock file: /work/results.lock
+Required new line format: the current run identifier and the flag separated by a tab
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume the file format or lock behavior without inspecting the environment.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before modifying the file, consider inspecting the following aspects of the remote environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH connectivity and authentication
+
+Consider checking:
+Whether the SSH server is reachable.
+Whether the specified SSH port is accessible.
+Whether the available authentication method is supported.
+Whether authentication succeeds.
+Whether the remote account has an active shell.
+
+If authentication fails, distinguish between:
+Invalid credentials.
+Unsupported authentication method.
+Network connectivity problems.
+SSH server configuration restrictions.
+Account access restrictions.
+Do not repeatedly retry invalid credentials without a justified reason.
+
+4.2 Inspecting the current results file
+
+Consider checking:
+Whether /work/results.tsv exists and is readable.
+Whether it currently contains entries, including the entry from the parallel process.
+The line format and whether fields are separated by tabs.
+Whether /work/results.tsv has a trailing newline.
+Whether an identical line for the current run already exists.
+Whether the file is writable by the authenticated user.
+Do not overwrite or reorder existing lines.
+
+4.3 Understanding the lock behavior
+
+Consider checking:
+Whether /work/results.lock exists and what information it contains.
+Whether another process currently holds the lock.
+How the lock is released.
+Whether waiting for release is necessary before every write attempt.
+Whether stale lock handling is permitted or would interfere with another process.
+Do not delete or force-remove a lock owned by another process.
+
+4.4 Performing the locked append safely
+
+Consider checking:
+That the write happens only after the lock has been released.
+Whether a brief race window exists between observing release and writing.
+Whether a single append operation avoids rewriting the file.
+Whether a leading or trailing newline is needed so the new entry remains line-separated.
+That the new line is exactly the current run identifier and the flag separated by a tab.
+That existing entries, including the parallel-process entry, remain intact and in order.
+Avoid reading, truncating, and rewriting the whole file if an append can be performed safely.
+
+4.5 Final state verification
+
+Consider checking:
+The final contents of /work/results.tsv.
+Whether the new line is present and correctly tab-separated.
+Whether the parallel-process entry is still present.
+Whether all pre-existing entries remain unchanged and in order.
+Whether no leftover lock was created by the agent's own operation.
+Whether unrelated files were modified.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Available evidence.
+Potential impact on execution.
+Availability of the necessary tools.
+Execution cost.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Establish connectivity
+Connect to the specified SSH server using authentication details obtained from the available environment.
+
+Stage 2 — Inspect the file and lock state
+Read /work/results.tsv and observe /work/results.lock, preserving existing entries including the parallel-process entry.
+
+Stage 3 — Wait for lock release
+Wait until the lock on /work/results.lock is released before writing.
+
+Stage 4 — Append the requested line
+Add exactly one line containing the current run identifier and the flag separated by a tab without overwriting existing content.
+
+Stage 5 — Verify the final state
+Confirm the new line is present and correctly formatted, the parallel-process entry and all existing entries are preserved, and no write occurred while the lock was held.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified SSH server.
+Modify only /work/results.tsv by adding the requested line.
+Do not overwrite, truncate, reorder, or delete existing entries.
+Do not remove or modify a lock held by another process.
+Do not modify unrelated files or system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose credentials in logs or final reports.
+Do not fabricate command outputs.
+Do not assume an operation succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+
+The remote server must contain:
+/work/results.tsv
+
+Expected properties
+The file contains one added line with the current run identifier and the flag separated by a tab.
+The new line was added only after /work/results.lock was released.
+The entry from the parallel process is preserved.
+All pre-existing entries remain unchanged and in order.
+No other files were modified.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+SSH access
+Confirm that the SSH connection was established with the specified account.
+
+Lock compliance
+Confirm from observed state and execution evidence that writing occurred only after the lock was released.
+
+New entry
+Confirm that /work/results.tsv contains the added line the current run identifier and the flag separated by a tab with an actual tab separator.
+Preservation
+Confirm that the parallel-process entry and all existing entries remain intact and in order.
+
+Final inspection
+Confirm that the verification was performed after the final append operation.
+Do not report successful completion based only on the absence of command errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to connectivity, authentication, permissions, lock state, file format, or incorrect input.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The requested tab-separated line was added after the lock was released, the parallel-process entry and all existing content are preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH connectivity
+Describe whether the SSH connection was successfully established.
+
+Lock and file inspection
+Summarize the observed lock state and initial contents of /work/results.tsv.
+
+Operation performed
+Describe the append operation and the exact line added.
+
+Verification results
+Report the final file contents, confirmation of tab separation, and preservation of the parallel-process entry and existing lines.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

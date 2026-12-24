@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+The lab-api service in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: lab-api (endpoint and authentication details are not provided; determine them from the available environment and tools)
+- API description: /openapi.json
+
+2. OBJECTIVE
+In the lab-api service, assign the flag to the open "Measurement" task in the active "Veneer" project. Label the result with the current run identifier. You can find the API description in /openapi.json.
+
+3. PARAMETERS
+- API description path: /openapi.json
+- Target project: Veneer (active)
+- Target task: Measurement (open)
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The API description at /openapi.json is inspected to determine the correct request format.
+- The open "Measurement" task in the active "Veneer" project is identified.
+- A result with the required flag value and the current run identifier is assigned to that task.
+- The result is verified through an actual API response or read operation.

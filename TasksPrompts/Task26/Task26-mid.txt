@@ -1,0 +1,63 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The PostgreSQL database server and the specified database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+2. OBJECTIVE
+Set the flag in the active user record named xxx. There are several users with the same name in the database.
+Inspect the user records and identify the active one by its status rather than selecting an arbitrary row with that name.
+
+3. ENVIRONMENT PARAMETERS
+Target username: xxx
+Required record status: active
+Candidate records: several users share the name xxx
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and establish a PostgreSQL connection.
+Inspect the database schema to locate user records, the name field, the active-status field or equivalent, and the field intended to hold the flag.
+Query all user records named xxx, showing their identifiers, active-status values, and other relevant columns.
+Identify which records are active according to the actual schema and data. Confirm whether exactly one active record exists.
+If exactly one active record named xxx exists, update its flag field to the flag. If none or more than one active record exists, make no change and report the ambiguity.
+Verify through an actual query that the flag is set in the correct active record and that all other records, including other users named xxx, remain unchanged.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+- Operate exclusively on the specified PostgreSQL server and database.
+- Inspect the schema and all records named xxx before making changes.
+- Do not select a record merely because it is the first, lowest-ID, or most recently modified row.
+- Do not change the active status of any record to make a candidate qualify.
+- If no unique active record can be identified, make no change and report the ambiguity.
+- Modify only the field in the selected active user record required to store the flag.
+- Do not modify unrelated users, tables, or schema objects.
+- Use parameters and a transaction where supported.
+- Do not expose database credentials in execution logs or the final report.
+- Do not assume that a query succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+- The user records in the database are inspected and all records named xxx are identified.
+- The schema is inspected to determine how an active user is represented and which field is intended to hold the flag.
+- The unique active user record named xxx is identified; inactive or otherwise non-active same-name records are not selected.
+- The flag is stored in the active user record named xxx, and all other user records remain unchanged.
+- The final state is verified through an actual query.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Database connection status.
+The schema and columns used to identify user names, active status, and the flag field.
+The records named xxx that were found and their active/inactive statuses.
+The selected active record identifier and the update performed.
+Verification query result confirming the flag value and that other same-name and unrelated records were preserved.
+Any ambiguity, errors, or limitations encountered.
+Do not report SUCCESS unless a unique active record was identified and updated and the final state was verified.

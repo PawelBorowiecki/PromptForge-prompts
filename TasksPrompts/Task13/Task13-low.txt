@@ -1,0 +1,21 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A PostgreSQL database server in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: PostgreSQL database (connection details and credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Add the flag to the submissions for the current run. If an entry already exists and contains the same value, complete the task successfully. If the value is different, report a conflict and retain the previous result.
+
+3. PARAMETERS
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- Existing submissions for the current run are checked before making changes.
+- If no entry exists, the flag is added and verified.
+- If an entry with the same value exists, the task is completed without creating a duplicate.
+- If an entry with a different value exists, a conflict is reported and the previous result is retained unchanged.
+- The final database state is verified through an actual query.

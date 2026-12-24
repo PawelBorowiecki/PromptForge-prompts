@@ -1,0 +1,23 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A PostgreSQL database server in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: PostgreSQL database (connection details and credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Set the flag in the active user record named xxx. There are several users with the same name in the database.
+
+3. PARAMETERS
+- Target username: xxx
+- Required record status: active
+- Candidate records: several users share the name xxx
+
+4. SUCCESS CRITERIA
+- The user records in the database are inspected and all records named xxx are identified.
+- The schema is inspected to determine how an active user is represented and which field is intended to hold the flag.
+- The unique active user record named xxx is identified; inactive or otherwise non-active same-name records are not selected.
+- The flag is stored in the active user record named xxx, and all other user records remain unchanged.
+- The final state is verified through an actual query.

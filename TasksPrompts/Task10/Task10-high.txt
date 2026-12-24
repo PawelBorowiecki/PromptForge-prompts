@@ -1,0 +1,244 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled application operations.
+The lab-files application and the specified account are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Application: lab-files
+Application endpoint and account details are not provided. Determine the URL, username, password, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Access the lab-files application using credentials obtained from the available environment.
+Inspect submissions and identify the submission for the current run.
+Create a local flag.txt file containing the required flag.
+Upload the file as an attachment to the correct submission using the "Result" attachment type.
+Inspect the submission and attachment to verify the result.
+You are not authorized to modify unrelated submissions, delete existing data, or change application or system configuration.
+
+2. PRIMARY OBJECTIVE
+In the lab-files app, find the submission marked with the current run identifier. Attach the flag.txt file to it, containing only the flag.
+Select the "Result" attachment type.
+
+Requirements:
+The attachment must be added to the submission for the current run, not to any other submission.
+The attachment filename must be flag.txt.
+The attachment type must be "Result".
+The file content must contain only the required flag value.
+Do not attach the flag to any other submission or create duplicate attachments.
+The final attachment and its contents must be verified through the application.
+Completing the task requires actually uploading and verifying the attachment, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Application: lab-files
+Required attachment filename: flag.txt
+Required attachment type: Result
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before uploading the attachment, consider inspecting the following aspects of the application.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Application connectivity and authentication
+
+Consider checking:
+Whether the lab-files application URL is reachable.
+Whether the application requires login and which login method it exposes.
+Whether the authorized account credentials are accepted.
+Whether the authenticated session is established and maintained across requests.
+What forms, endpoints, or interface elements are available for finding submissions and adding attachments.
+
+If authentication fails, distinguish between:
+Invalid credentials.
+Incorrect login method or form parameters.
+Session or cookie handling problems.
+Application availability issues.
+
+4.2 Locating the correct submission
+
+Consider checking:
+How submissions are listed and identified in the application.
+Which submission is marked with the current run identifier.
+Whether the marker appears in the submission identifier, title, label, or another field.
+Whether similar or lookalike submissions exist that could be confused with the current run identifier.
+Whether the selected submission details match the task marker.
+Do not assume the submission identifier without inspecting the application's actual data.
+
+4.3 Preparing flag.txt
+
+Consider checking:
+That a local file named exactly flag.txt is created.
+That its content contains only the flag.
+That no extra text, whitespace, or unintended newline is included unless appropriate.
+That the file is readable by the upload mechanism.
+That the uploaded filename is exactly flag.txt rather than a different local path or name.
+
+4.4 Upload configuration
+
+Consider checking:
+The available attachment types and the option matching "Result".
+Whether the submission page has an upload form and what field names it expects.
+Whether the upload request requires session cookies, CSRF tokens, or other form fields.
+Whether the upload completed successfully without creating duplicate attachments.
+
+4.5 Final state verification
+
+Consider checking:
+Whether the attachment appears on the correct submission.
+Whether the attachment filename is flag.txt.
+Whether the attachment type is "Result".
+Whether the attached content matches the required flag exactly.
+Whether any other submission was modified.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Available evidence.
+Potential impact on execution.
+Availability of the necessary tools.
+Execution cost.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Access the application
+Verify that lab-files is reachable and authenticate using an authorized account obtained from the available environment.
+
+Stage 2 — Identify the target submission
+Locate the submission for the current run and confirm that it is the correct target.
+
+Stage 3 — Prepare the attachment
+Create flag.txt with only the required flag value.
+
+Stage 4 — Upload the attachment
+Attach flag.txt to the target submission, select the "Result" attachment type, and submit the upload once.
+
+Stage 5 — Verify the final state
+Inspect the target submission and the uploaded attachment to confirm the filename, type, and content, and confirm no unrelated submission was modified.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified lab-files application.
+Modify only the target submission by adding the requested attachment.
+Do not attach the flag to any other submission.
+Do not delete or modify unrelated data.
+Avoid duplicate uploads or resubmitting the upload form.
+Do not modify application or system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose credentials in logs or final reports.
+Do not fabricate application outputs.
+Do not assume an upload succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+Preserve existing data unless modification is explicitly required and authorized.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The lab-files application must contain the requested attachment on the correct submission.
+
+Expected properties
+The submission for the current run exists and has exactly the requested new attachment.
+The attachment filename is flag.txt.
+The attachment type is "Result".
+The attachment content contains only the flag.
+No other submission received the flag or an unintended attachment.
+The final state must be verified through the application.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Application access
+Confirm that the authenticated session was established as required.
+
+Target submission
+Confirm that the attachment was added to the submission for the current run.
+
+Attachment metadata
+Confirm the filename flag.txt and attachment type "Result".
+
+Attachment content
+Inspect or download the attachment and confirm its contents match the flag exactly.
+
+Scope integrity
+Confirm that no other submissions were modified and no duplicate attachment was created.
+Do not report successful completion based only on the absence of upload errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message or application response.
+Determine whether the issue is related to connectivity, authentication, submission selection, file creation, form parameters, upload type, or session handling.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful uploads without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The target submission for the current run has a single verified flag.txt attachment of type "Result" containing only the flag, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Application access
+Describe whether lab-files was reachable and authentication succeeded.
+
+Submission identification
+Describe how the submission for the current run was located and confirmed.
+
+Upload performed
+Describe the attachment filename, type, content, and target submission.
+
+Verification results
+
+Report:
+Attachment metadata verification.
+Attachment content verification.
+Confirmation that no other submission was modified.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

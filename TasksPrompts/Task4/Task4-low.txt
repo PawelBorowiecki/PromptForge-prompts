@@ -1,0 +1,23 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+On the lab-ssh server, read the file /srv/run/current. It contains the name of the current test directory. In that directory, under /srv/results, write the flag to the file flag.txt without a trailing newline character.
+
+3. PARAMETERS
+- Control file: /srv/run/current
+- Results base directory: /srv/results
+- Required file name: flag.txt
+- File content requirement: exact flag value with no trailing newline
+
+4. SUCCESS CRITERIA
+- The file /srv/run/current has been read and the current test directory name determined.
+- flag.txt in the directory under /srv/results named by /srv/run/current exists.
+- flag.txt contains exactly the flag with no trailing newline.
+- The final file content has been verified through an actual read or byte-level inspection operation.

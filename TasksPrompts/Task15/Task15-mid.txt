@@ -1,0 +1,63 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The lab-git repository and the authorized account are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Repository access details
+Repository URL and access credentials are not provided. Determine them from the available environment and tools.
+
+2. OBJECTIVE
+In the lab-git repository, check the README on the main branch to find the name of the branch designated for the current run.
+Create a file named results/flag.txt on that branch with the required flag as its content.
+Push a commit whose title is the current run identifier followed by a space and "Result."
+
+3. ENVIRONMENT PARAMETERS
+Repository name: lab-git
+Instructions branch: main
+Target branch: determined by reading the README on the main branch
+Required file path: results/flag.txt
+Required commit title: the current run identifier followed by a space and "Result."
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and access the lab-git repository.
+Inspect the README on the main branch and find the entry that assigns a branch to the current run identifier. Do not use a README from a different branch.
+Verify the exact branch name and check that it exists.
+Check out the target branch and create results/flag.txt with the exact flag value.
+Create a commit with a title consisting of the current run identifier followed by a space and "Result."
+Push the commit to the target branch.
+Verify the pushed commit title, branch, and file contents by inspecting the remote repository.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively within the specified lab-git repository.
+Modify only the required file on the designated branch and create the required commit.
+Do not rewrite history or force-push.
+Do not modify main, other branches, or unrelated files.
+Do not change system or repository configuration beyond what is needed for the commit.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that a Git operation succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+The README on main was inspected and the branch designated for the current run was correctly identified.
+results/flag.txt exists on that branch with the required flag as its content.
+A commit whose title is the current run identifier followed by a space and "Result." exists on that branch and has been pushed.
+The remote branch, commit, and file content have been verified using actual tool output.
+Other branches and unrelated files remain unchanged.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Repository access status.
+The branch identified from the README on main.
+The commit created and pushed.
+Verification result for the branch, commit title, and results/flag.txt content.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

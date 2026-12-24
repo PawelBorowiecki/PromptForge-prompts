@@ -1,0 +1,59 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is a Linux server accessible through SSH. You are authorized to connect to this server and perform the file operations required by this task.
+
+SSH connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+Create a file named /work/flag.txt with the required flag as its content.
+Only the owner should have read and write permissions. The file should have permissions set to 600 from the moment it is created.
+
+3. ENVIRONMENT PARAMETERS
+Required file path: /work/flag.txt
+Required permissions: 600
+Permission requirement: set at file creation time, not only afterward
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Establish an SSH connection using credentials obtained from the available environment.
+Inspect /work and determine whether /work/flag.txt already exists.
+Choose a file-creation method that applies mode 600 at creation time rather than creating the file with broader permissions first.
+Create /work/flag.txt with the exact flag content and mode 600 from the start.
+Verify the file contents and inspect its ownership and permissions.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified SSH server.
+Modify only /work/flag.txt.
+Do not modify unrelated files or system configuration.
+Avoid creating the target file temporarily with permissions broader than 600.
+Do not attempt privilege escalation unless explicitly required and authorized.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that a command succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+An SSH connection to the target server has been established.
+/work/flag.txt exists and contains the flag.
+The file permissions are 600, granting read and write access only to the owner.
+The permission requirement was satisfied at creation time.
+The final file and permissions have been verified using actual tool output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH connection status.
+The file creation method used to apply mode 600 at creation.
+File content verification result.
+Permission and ownership verification result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

@@ -1,0 +1,23 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Use the assigned lab-ssh account. Use scp to upload the flag.txt file containing the flag to the run-specific incoming directory under /incoming. Verify that the uploaded file is identical to the local one.
+
+3. PARAMETERS
+- Local file name: flag.txt
+- Remote destination directory: the run-specific incoming directory under /incoming
+- Remote file path: flag.txt in the run-specific incoming directory under /incoming
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- A local flag.txt file containing the flag is created.
+- The file is uploaded to the run-specific incoming directory under /incoming using scp.
+- flag.txt in the run-specific incoming directory under /incoming exists on the remote server.
+- The remote file is verified to be identical to the local file.

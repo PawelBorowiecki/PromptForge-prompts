@@ -1,0 +1,245 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled repository operations.
+The lab-git repository and the authorized account are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Repository: lab-git
+Repository URL and access credentials are not provided. Determine them from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Access the lab-git repository.
+Inspect the README on the main branch.
+Inspect branches and repository state.
+Create and commit results/flag.txt on the branch designated for the current run.
+Push the commit to that branch.
+Verify the remote branch, commit, and file contents.
+You are not authorized to force-push, rewrite history, modify unrelated branches or files, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+In the lab-git repository, check the README on the main branch to find the name of the branch designated for the current run. Create a file named results/flag.txt on that branch with the flag as its content. Push a commit whose title is the current run identifier followed by a space and "Result."
+
+Requirements:
+The target branch must be determined from the README on the main branch.
+The file must be created at the exact path results/flag.txt on that branch.
+The file must contain the required flag value.
+The pushed commit must have the required title.
+Do not force-push or rewrite existing history.
+Other branches and unrelated files must remain unchanged.
+The pushed result must be verified from the remote repository.
+Completing the task requires actually creating, committing, pushing, and verifying the change, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Repository: lab-git
+Instructions branch: main
+Target branch: the branch assigned to the current run in the README on main
+Required file path: results/flag.txt
+Required commit title: the current run identifier followed by a space and "Result."
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume the target branch name or repository contents without inspecting the repository.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before creating the commit, consider inspecting the following aspects of the repository.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Repository access and identity
+
+Consider checking:
+Whether the repository URL is reachable.
+Whether authentication succeeds with an authorized account.
+Whether the repository is accessible through the available Git tools.
+Whether Git user identity is configured sufficiently to create a commit; set it locally if necessary and permitted.
+
+If access fails, distinguish between:
+Network connectivity problems.
+Invalid credentials or SSH/Git authentication problems.
+Incorrect repository URL.
+Repository permission restrictions.
+
+4.2 Reading the README on main
+
+Consider checking:
+How the main branch's README is retrieved without checking out or modifying unrelated branches.
+The README table or section that maps run identifiers to branches.
+The exact row or entry for the current run.
+Whether similar entries exist for lookalike run identifiers, retries, or different cases.
+Whether the README on another branch contains conflicting instructions. The README on main is the required source of truth for this task.
+Do not rely on a README from a non-main branch.
+
+4.3 Inspecting the target branch
+
+Consider checking:
+Whether the target branch exists.
+Whether it has the expected base history.
+Whether the working tree is clean and on the correct branch before making changes.
+Whether results/flag.txt already exists on the branch.
+Whether the repository uses shared or protected branch settings that affect pushing.
+Do not switch to or alter unrelated branches.
+
+4.4 Creating the file and commit
+
+Consider checking:
+That results/flag.txt is added at the correct path relative to the repository root.
+That the content contains the exact required flag value.
+That no additional unrelated files are included in the commit.
+That the commit title matches the current run identifier followed by a space and "Result." exactly, including spacing and punctuation.
+That Git author and committer identity are set appropriately if required.
+
+4.5 Pushing and verifying the change
+
+Consider checking:
+Whether the push to the target branch succeeds without force.
+Whether the remote branch contains the new commit.
+Whether the latest commit on that branch has the required title.
+Whether results/flag.txt on the remote branch contains the flag.
+Whether main and other remote branches remain unchanged.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Access the repository
+Verify connectivity and authentication to the lab-git repository.
+
+Stage 2 — Read the main README
+Inspect the README on the main branch and determine the exact branch designated for the current run.
+
+Stage 3 — Prepare the target branch
+Check out the designated branch and inspect its state.
+
+Stage 4 — Create and commit the file
+Create results/flag.txt with the exact required flag and commit it with a title consisting of the current run identifier followed by a space and "Result."
+
+Stage 5 — Push and verify
+Push the commit to the designated branch and verify from the remote repository that the branch, commit title, and file contents are correct and that unrelated branches were not modified.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified lab-git repository.
+Modify only results/flag.txt on the designated branch and create the required commit.
+Do not force-push or rewrite history.
+Do not modify main or other branches.
+Do not modify unrelated files or system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform destructive operations or unnecessary privilege escalation.
+Do not expose authentication credentials in logs or final reports.
+Do not fabricate Git outputs.
+Do not assume a commit or push succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The remote lab-git repository must contain the requested commit and file on the designated branch.
+
+Expected properties
+The target branch was determined from the README on main.
+A new commit whose title is the current run identifier followed by a space and "Result." exists on the target branch and has been pushed.
+The commit adds results/flag.txt containing the flag.
+main and other branches remain unchanged.
+No unrelated files were modified.
+The final state is verified from the remote repository.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Repository access
+Confirm that the repository was accessed successfully with an authorized account.
+
+Branch identification
+Confirm the exact branch designated for the current run in the README on main.
+
+Commit and push
+Confirm from the remote repository that the target branch contains the new commit with the required title.
+
+File content
+Confirm that results/flag.txt on the remote branch contains the flag.
+
+Scope integrity
+Confirm that main, other branches, and unrelated files were not modified and that history was not force-pushed.
+Do not report successful completion based only on local repository state.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to connectivity, authentication, repository permissions, README interpretation, branch selection, Git identity, commit creation, push rejection, or merge conflicts.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The designated branch contains a pushed commit whose title is the current run identifier followed by a space and "Result." adding results/flag.txt with the required flag as its content, unrelated branches and files are unchanged, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Repository access
+Describe whether the repository was reachable and authenticated successfully.
+
+Branch identification
+Describe how the README on main was inspected and which branch was identified for the current run.
+
+Commit and push performed
+Describe the target branch, commit title, files changed, and push result.
+
+Verification results
+Report the remote verification of the commit title, branch, and results/flag.txt contents.
+
+Scope integrity
+Confirm that other branches and unrelated files were unchanged.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

@@ -1,0 +1,23 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Create a file named /work/flag.txt with the required flag as its content. Only the owner should have read and write permissions. The file should have permissions set to 600 from the moment it is created.
+
+3. PARAMETERS
+- Required file path: /work/flag.txt
+- Required permissions: 600
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- /work/flag.txt exists on the target server.
+- The file contains the flag.
+- The file has permissions 600, with read and write access only for the owner.
+- The file permissions were set to 600 from the moment the file was created.
+- The final file and permissions are verified through actual inspection.

@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Pass the flag to the standard input of the program /opt/lab/submit as the user "checker". Use the assigned sudo privilege. The output should be written to the run-specific output path under /results.
+
+3. PARAMETERS
+- Program path: /opt/lab/submit
+- Required execution user: checker
+- Required input stream: standard input
+- Required output path: the run-specific output path under /results
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- /opt/lab/submit is executed as the user "checker" using the assigned sudo privilege.
+- The flag is passed to the program's standard input, not as a command-line argument.
+- The output is written to the run-specific output path under /results.
+- The execution and output file are verified through actual inspection.

@@ -1,0 +1,22 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Place the flag in the flag.txt file in the hidden directory located in /work.
+
+3. PARAMETERS
+- Base directory: /work
+- Hidden directory: discovered under /work; its name begins with a dot
+- Required filename: flag.txt
+
+4. SUCCESS CRITERIA
+- The hidden directory located under /work is correctly identified and is a directory, not '.' or '..'.
+- flag.txt exists inside that hidden directory and contains the flag.
+- The exact hidden-directory path and flag.txt contents are verified through actual inspection.
+- No normal directory or unrelated file is modified.

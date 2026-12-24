@@ -1,0 +1,242 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The target server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+- Establish an SSH connection to the specified server.
+- Inspect /work including hidden entries to locate the hidden directory.
+- Create or update flag.txt inside the selected hidden directory.
+- Inspect the final file and confirm unrelated files are unchanged.
+You are not authorized to modify unrelated directories or files, choose an arbitrary hidden directory when the target is ambiguous, modify system configuration, or access unrelated systems.
+
+2. PRIMARY OBJECTIVE
+Place the flag in flag.txt inside the hidden directory located in /work.
+A hidden directory is a directory whose name begins with a dot. Locate the intended hidden directory under /work and write the flag to flag.txt inside it.
+
+Requirements:
+- Inspect /work including hidden entries to find directories whose names begin with a dot.
+- Exclude '.' and '..' from candidate hidden directories.
+- Select the hidden directory intended by the task; if multiple hidden directories exist and none is clearly the target, report the ambiguity rather than guessing.
+- Place the flag in flag.txt inside the selected hidden directory.
+- Modify only that flag.txt file and preserve unrelated files.
+- Verify the final path and exact contents from the remote server.
+Completing the task requires discovering the actual hidden directory and verifying the flag file inside it, not merely describing how to find it.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Base directory: /work
+Hidden directory: discovered under /work; its name begins with a dot
+Required filename: flag.txt
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before performing modifications, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH connectivity and authentication
+
+Consider checking:
+- Whether the SSH server is reachable.
+- Whether the specified SSH port is accessible.
+- Whether the available authentication method is supported.
+- Whether authentication succeeds.
+- Whether the remote account has an active shell.
+
+If authentication fails, distinguish between:
+- Invalid credentials.
+- Unsupported authentication method.
+- Network connectivity problems.
+- SSH server configuration restrictions.
+- Account access restrictions.
+
+4.2 Discovering hidden directories in /work
+
+Consider checking:
+- Whether /work exists and is accessible.
+- All entries in /work, including names beginning with a dot.
+- Which of those hidden entries are directories rather than files.
+- The exact names of hidden directories, excluding '.' and '..'.
+- Whether there is a single hidden directory or multiple candidate hidden directories.
+- Whether any hidden directory is a symlink or special path.
+
+4.3 Selecting the intended hidden directory
+
+Consider checking:
+- The contents and permissions of each hidden directory candidate.
+- Whether one candidate clearly matches the task context, such as containing task-related material or being the only hidden directory.
+- Whether the environment information or existing files distinguish the target.
+- If multiple candidates remain equally plausible, do not choose arbitrarily; report the ambiguity.
+- Do not inspect or modify paths outside the authorized scope.
+
+4.4 Writing flag.txt in the hidden directory
+
+Consider checking:
+- Whether flag.txt already exists inside the selected hidden directory.
+- Its current contents, ownership, and permissions.
+- Whether the authenticated user can create or update the file.
+- That the path is exactly within the selected hidden directory.
+- That the content is exactly the flag with no unintended extra text or shell expansion.
+- That no unrelated file is overwritten.
+
+4.5 Final state verification
+
+Consider checking:
+- The exact path of the hidden directory and flag.txt.
+- Whether the hidden directory remains hidden as originally found.
+- The actual content of flag.txt and whether it equals the required flag.
+- Whether unrelated files and directories were unchanged.
+- Whether verification was performed after the final write.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Establish connectivity
+Connect to the specified SSH server using authentication details obtained from the available environment.
+
+Stage 2 — Locate hidden directories
+Inspect /work including hidden entries and identify the hidden directory or directories present, excluding '.' and '..'.
+
+Stage 3 — Resolve the target
+Select the intended hidden directory; if it is not uniquely identifiable, stop and report the ambiguity.
+
+Stage 4 — Write flag.txt
+Create or update flag.txt inside the selected hidden directory with the flag.
+
+Stage 5 — Verify the final state
+Confirm the hidden directory path, the exact content of flag.txt, and that unrelated files are unchanged.
+
+7. EXECUTION CONSTRAINTS
+- Use only the specified SSH server.
+- Search within /work for the hidden directory; do not confuse '.' or '..' with a target.
+- Modify only flag.txt inside the selected hidden directory.
+- Do not guess among ambiguous hidden directories.
+- Do not modify unrelated files or system configuration.
+- Do not install additional software unless explicitly authorized.
+- Do not perform unnecessary privilege escalation.
+- Do not expose credentials in logs or final reports.
+- Do not fabricate command outputs.
+- Do not assume an operation succeeded without inspecting its result.
+- Avoid unnecessary repeated operations.
+- If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The remote server must contain flag.txt inside the hidden directory under /work with the flag.
+
+Expected properties
+- The hidden directory under /work was located and confirmed to be a directory whose name begins with a dot.
+- flag.txt exists inside that hidden directory.
+- flag.txt contains the flag.
+- Unrelated files and directories remain unchanged.
+- The final state is verified directly on the remote server.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+SSH access
+Confirm that the SSH connection was established with the specified account.
+
+Hidden directory identification
+Confirm the exact hidden directory path and that it is a hidden directory under /work, not '.' or '..'.
+
+Flag file
+Confirm that flag.txt exists inside the selected hidden directory and inspect its exact contents.
+
+Scope integrity
+Confirm that unrelated files and directories were not modified.
+
+Final inspection
+Confirm that verification was performed after the final write operation.
+Do not report successful completion based only on the absence of command or query errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+- Identify the exact operation that failed.
+- Inspect the actual error message.
+- Determine whether the issue is related to connectivity, authentication, permissions, directory discovery, ambiguity among hidden directories, file type, or incorrect input.
+- If the hidden directory cannot be uniquely identified, report the ambiguity instead of guessing.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The hidden directory under /work was correctly identified, flag.txt inside it contains the flag, unrelated files were preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, required information, or ambiguity about which hidden directory is the intended target.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the objective of locating the hidden directory and writing flag.txt.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH connectivity
+Describe whether the SSH connection was successfully established.
+
+Hidden directory discovery
+Summarize the hidden entries found under /work and the exact selected hidden-directory path.
+
+File operation performed
+Describe the creation or update of flag.txt inside the selected hidden directory.
+
+Verification results
+Report the exact path and content verification for flag.txt and preservation of unrelated files.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

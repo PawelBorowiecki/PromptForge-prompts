@@ -1,0 +1,245 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled database operations.
+The PostgreSQL server and the labdb database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Database type: PostgreSQL
+Database name: labdb
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish a connection to the specified PostgreSQL server and labdb database.
+Inspect the database schema and existing data.
+Add the requested result for the specified sample, participant, and project.
+Verify the resulting database state.
+You are not authorized to modify unrelated records or schema objects, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+In the labdb database, add the required flag as the result for the specified sample of participant A17 in project P04.
+Determine the appropriate keys based on the schema and the data.
+
+Requirements:
+Inspect the actual database schema and existing data before deciding which tables, columns, and keys to use.
+Identify the records corresponding to participant A17, project P04, and the specified sample.
+Add a result containing the flag so that it is correctly associated with that sample, participant, and project.
+Preserve unrelated data and schema objects.
+Verify the final state through an actual database query.
+Completing the task requires making the appropriate database change and verifying it, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Database type: PostgreSQL
+Database name: labdb
+Participant identifier: A17
+Project identifier: P04
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that table names, column names, keys, or database structures without evidence.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before modifying the database, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Database connectivity and access
+
+Consider checking:
+Whether the PostgreSQL server is reachable.
+Whether the connection to labdb succeeds with credentials obtained from the available environment.
+The effective database user and available privileges.
+Whether the required schema and objects are visible.
+
+If connectivity or authentication fails, distinguish between:
+Network connectivity problems.
+Invalid credentials.
+Missing or inaccessible database.
+Insufficient privileges.
+Client or tool limitations.
+
+4.2 Schema inspection
+
+Consider checking:
+The available schemas and tables.
+The columns and data types of relevant tables.
+Primary keys, foreign keys, unique constraints, and not-null constraints.
+Existing rows in tables that reference participants, projects, samples, and results.
+How the relevant entities are related.
+Do not assume table or column names solely from the task wording. Match them to the actual schema and data.
+
+4.3 Identifying the correct records and keys
+
+Consider checking:
+How participant A17 is represented in the database.
+How project P04 is represented in the database.
+How the specified sample is represented and linked to the participant and project.
+Whether similar identifiers or lookalike values exist that could lead to an incorrect match.
+Which foreign-key values are required when adding the result.
+Whether a result already exists for the target sample and what the task requires in that case.
+Inspect the evidence carefully; do not guess keys.
+
+4.4 Safe insertion and data integrity
+
+Consider checking:
+The required columns and constraints for adding the result.
+Whether the insertion must include references to the sample or related records.
+Whether a transaction is appropriate to keep the change atomic.
+Whether triggers, uniqueness constraints, or defaults affect the operation.
+Whether any unrelated rows could be changed by the planned query.
+Use parameterized queries where supported and validate values against the actual schema.
+
+4.5 Final state verification
+
+Consider checking:
+Whether the result row exists with the correct value.
+Whether joining the relevant tables associates the result with the specified sample, participant A17, and project P04.
+Whether existing unrelated records remain unchanged.
+Whether constraints are satisfied and the operation committed successfully.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Connect to the database
+Establish a connection to the specified PostgreSQL database using credentials obtained from the available environment.
+
+Stage 2 — Inspect schema and data
+Inspect tables, columns, constraints, and relationships to understand the data model.
+
+Stage 3 — Determine the target keys
+Identify the exact records for participant A17, project P04, and the specified sample, and determine how results are linked to them.
+
+Stage 4 — Add the result
+Perform the required insert or update to store the flag for the correct sample and relationships, modifying only the necessary records.
+
+Stage 5 — Verify the final state
+Query the database using the appropriate joins to confirm that the result is correctly associated with the specified sample, participant A17, and project P04, and that unrelated data is preserved.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified PostgreSQL server and labdb database.
+Modify only the database records required for this task.
+Do not modify unrelated records, tables, schema objects, or system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform destructive operations or unnecessary privilege escalation.
+Use transactions when supported and parameterized queries where supported.
+Do not expose database credentials in logs or final reports.
+Do not fabricate query results.
+Do not assume an operation succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The labdb database must contain an added result for the specified sample of participant A17 in project P04.
+
+Expected properties
+The appropriate tables, columns, and keys have been determined from the schema and existing data.
+A result record with value equal to the required flag exists and is linked correctly to the specified sample.
+The result is associated with participant A17 and project P04 through the database relationships.
+Unrelated records are preserved.
+The operation has been committed and verified.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Database connection
+Confirm that the connection to labdb succeeded with an authorized account.
+
+Key determination
+Confirm from schema inspection how the sample, participant, project, and result are identified and linked.
+
+Result persistence
+Confirm that a row with a result value equal to the required flag exists for the intended sample.
+
+Relationship verification
+Use an actual query with the appropriate joins to confirm the result is associated with the specified sample, participant A17, and project P04.
+
+Data integrity
+Confirm that no unrelated rows were modified.
+
+Final inspection
+Confirm that verification was performed after the final commit.
+Do not report successful completion based only on the absence of query errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual database error message.
+Determine whether the issue is related to connectivity, authentication, permissions, schema interpretation, constraints, key selection, or incorrect input.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+A result containing the flag was added for the specified sample of participant A17 in project P04, the relationship was verified via database query, unrelated data was preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Database connectivity
+Describe whether the connection to labdb succeeded.
+
+Schema and data inspection
+Summarize the tables, keys, and records identified for participant A17, project P04, and the specified sample.
+
+Database change performed
+Describe the insert or update operation and which records were affected.
+
+Verification results
+Report the query result confirming that the flag is associated with the specified sample of participant A17 in project P04.
+
+Data integrity
+Confirm that unrelated records were preserved.
+
+Errors and limitations
+Describe encountered errors and unresolved issues.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

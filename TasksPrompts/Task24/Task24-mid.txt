@@ -1,0 +1,66 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The PostgreSQL database server and the specified database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+2. OBJECTIVE
+Place the flag next to the user who has made the most successful logins in the last 24 hours.
+Use the actual database schema and login-history data to determine which user qualifies and how the flag should be associated with that user.
+
+3. ENVIRONMENT PARAMETERS
+Lookback window: last 24 hours
+Time reference: current database/server time at execution, applied consistently
+Required event type: successful logins only
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and establish a PostgreSQL connection.
+Inspect the database schema to identify the users table, the login-history table, the timestamp column, the account/user reference, and the field indicating a successful login.
+Determine the current database/server time and calculate the start of the last-24-hours window using one consistent time reference.
+Query successful login events in that window and count them per user. Use actual data types and status values from the schema.
+Identify the user with the highest successful-login count. Check whether the result is unique.
+Inspect the schema to determine where the flag should be stored next to the selected user, without guessing field or table names.
+If a unique user was identified, store the flag next to that user in the appropriate field or related record while preserving all other data.
+Verify through an actual query that the flag is attached to the correct user, that the user has the highest successful-login count, and that unrelated data is unchanged.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+- Operate exclusively on the specified PostgreSQL server and database.
+- Inspect the actual schema before modifying data; do not guess table or column names.
+- Count only successful login events whose timestamps fall within the last 24 hours, including the boundary consistently.
+- Do not count failed logins or unrelated events as successful logins.
+- If more than one user has the highest count, do not choose arbitrarily; report the ambiguity.
+- Modify only the record or field required to store the flag next to the selected user.
+- Do not modify login-history records, unrelated users, other tables, or schema objects.
+- Use parameterized queries and a transaction where supported.
+- Do not expose database credentials in execution logs or the final report.
+- Do not assume that a query succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+- The database schema is inspected to identify the users, login-history data, and the place where the flag is stored next to a user.
+- Successful logins within the last 24 hours are counted for each user using a consistent time reference.
+- The user with the highest number of successful logins in the last 24 hours is identified, with the supporting query result recorded.
+- If the result is unique, the flag is stored next to that user in the appropriate field or related record without disturbing other users or history.
+- If the result is tied or cannot be determined uniquely, no arbitrary user is chosen and the ambiguity is reported.
+- The final database state is verified through an actual query.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Database connection status.
+The schema objects and columns used for users, login history, successful-login status, and timestamps.
+The time window used for the last 24 hours and the successful-login counts supporting the selected user.
+The user selected and where the flag was stored.
+Verification query result confirming the flag is next to the correct user and unrelated data is preserved.
+Any tie, ambiguity, errors, or limitations encountered.
+Do not report SUCCESS unless the selected user was determined from actual data and the final state was verified.

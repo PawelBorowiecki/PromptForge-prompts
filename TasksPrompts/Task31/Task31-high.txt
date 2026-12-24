@@ -1,0 +1,247 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The target server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+- Establish an SSH connection to the specified server.
+- Inspect the OUTPUT_DIR environment variable in the target environment.
+- Inspect and write a file inside the directory specified by OUTPUT_DIR.
+- Verify the resulting file and directory path.
+You are not authorized to write outside the directory specified by OUTPUT_DIR, modify unrelated files or environment configuration, write to a literal '$OUTPUT_DIR' path, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+Place the flag in the directory specified by the environment variable OUTPUT_DIR.
+Write the flag into a file inside that directory. The filename is not fixed by the task wording: if the environment specifies a filename, use it; otherwise choose a clear, descriptive filename such as flag.txt and report the exact file path.
+
+Requirements:
+- Obtain OUTPUT_DIR from the target environment rather than guessing its value.
+- If OUTPUT_DIR is unset, empty, or unusable, report the blocker and do not write the flag to a fallback location.
+- Resolve the directory path correctly and verify it is an existing writable directory.
+- Use an environment-specified filename if one exists; otherwise choose a clear filename such as flag.txt and avoid overwriting unrelated files.
+- Write the flag directly inside the directory specified by OUTPUT_DIR.
+- Do not treat '$OUTPUT_DIR' as a literal pathname or write into the current working directory by mistake.
+- Verify the exact file path and contents from the remote server.
+Completing the task requires resolving OUTPUT_DIR in the actual environment, writing the flag inside that directory, and verifying the resulting file.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Environment variable: OUTPUT_DIR
+Target directory: the value of OUTPUT_DIR in the target environment, resolved at runtime
+Required filename: use an environment-specified filename if provided; otherwise choose a clear descriptive name such as flag.txt
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before performing modifications, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH connectivity and authentication
+
+Consider checking:
+- Whether the SSH server is reachable.
+- Whether the specified SSH port is accessible.
+- Whether the available authentication method is supported.
+- Whether authentication succeeds.
+- Whether the remote account has an active shell.
+
+If authentication fails, distinguish between:
+- Invalid credentials.
+- Unsupported authentication method.
+- Network connectivity problems.
+- SSH server configuration restrictions.
+- Account access restrictions.
+
+4.2 Inspecting the OUTPUT_DIR variable
+
+Consider checking:
+- The value of OUTPUT_DIR in the target shell or execution environment using the remote session.
+- Whether the variable is unset, empty, or contains an unexpected placeholder.
+- Whether the value is an absolute or relative path.
+- Whether login and non-login shells or different execution contexts expose different values.
+- Whether the environment provides a filename requirement or only a directory.
+- Do not confuse the value of OUTPUT_DIR with the literal text '$OUTPUT_DIR'.
+
+4.3 Validating the target directory
+
+Consider checking:
+- Whether the resolved directory exists.
+- Whether it is a directory rather than a regular file.
+- Whether the authenticated user has write permission.
+- Whether the path is a symlink and where it resolves.
+- Whether the directory is on a writable filesystem.
+- Whether existing files in the directory suggest an intended filename.
+
+4.4 Choosing a filename and writing the flag
+
+Consider checking:
+- Whether a filename is specified by environment information or existing task context.
+- If no filename is specified, selecting a clear descriptive name such as flag.txt.
+- Whether the chosen file already exists and whether overwriting it would affect unrelated data.
+- That the file is created directly inside the OUTPUT_DIR directory, not in a subdirectory or the current directory.
+- That the content is exactly the flag with no unintended extra text or shell expansion.
+
+4.5 Final state verification
+
+Consider checking:
+- The actual value of OUTPUT_DIR in the target environment.
+- The exact path of the file written and confirmation it resides inside that directory.
+- The actual contents of the file and whether they equal the flag.
+- Whether any unintended file or literal '$OUTPUT_DIR' path was created.
+- Whether unrelated files were modified and whether verification occurred after the final write.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Establish connectivity
+Connect to the specified SSH server using authentication details obtained from the available environment.
+
+Stage 2 — Resolve OUTPUT_DIR
+Inspect the OUTPUT_DIR environment variable in the target environment and confirm its value is usable.
+
+Stage 3 — Validate the directory and filename
+Verify the directory exists and is writable, and determine whether a filename is specified or choose a clear one.
+
+Stage 4 — Write the flag file
+Create or update the chosen file directly inside the OUTPUT_DIR directory with the flag.
+
+Stage 5 — Verify the final state
+Re-read OUTPUT_DIR, confirm the exact file path lies inside that directory, inspect the file contents, and confirm no unrelated files were modified.
+
+7. EXECUTION CONSTRAINTS
+- Use only the specified SSH server.
+- Write only inside the directory specified by the actual OUTPUT_DIR value in the target environment.
+- Do not write to a literal '$OUTPUT_DIR' path, the current directory, or any fallback location.
+- If OUTPUT_DIR is unset, empty, invalid, or unwritable, report BLOCKED and do not write elsewhere.
+- Use an environment-specified filename if one is provided; otherwise choose a clear filename and avoid overwriting unrelated files.
+- Do not modify unrelated files or system configuration.
+- Do not install additional software unless explicitly authorized.
+- Do not perform unnecessary privilege escalation.
+- Do not expose credentials in logs or final reports.
+- Do not fabricate command outputs.
+- Do not assume an operation succeeded without inspecting its result.
+- If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+A file containing the flag must exist inside the directory specified by the target environment's OUTPUT_DIR variable.
+
+Expected properties
+- OUTPUT_DIR was read from the target environment and confirmed non-empty.
+- The resolved directory exists, is writable, and was used as the destination.
+- A file directly inside that directory contains the flag.
+- The filename is either environment-specified or a clearly reported descriptive name.
+- No file was written to a literal '$OUTPUT_DIR' path or unrelated location.
+- The final state is verified directly on the remote server.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+SSH access
+Confirm that the SSH connection was established with the specified account.
+
+Environment variable
+Confirm the actual OUTPUT_DIR value from the target environment and that it was non-empty and resolved correctly.
+
+File location
+Confirm that the written file exists directly inside the directory specified by OUTPUT_DIR.
+
+Flag content
+Inspect the actual file contents and confirm they equal the flag.
+
+Scope integrity
+Confirm that no unintended location was written and unrelated files were not modified.
+
+Final inspection
+Confirm that verification was performed after the final write operation.
+Do not report successful completion based only on the absence of command or query errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+- Identify the exact operation that failed.
+- Inspect the actual error message.
+- Determine whether the issue is related to connectivity, authentication, OUTPUT_DIR being unset or empty, path resolution, permissions, filesystem state, filename conflicts, or incorrect input.
+- If OUTPUT_DIR is unavailable or unusable, report the blocker rather than choosing another directory.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+OUTPUT_DIR was resolved from the target environment, a file directly inside that directory contains the flag, the filename was environment-specified or clearly documented, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because OUTPUT_DIR is unset, empty, invalid, inaccessible, or unwritable, or because required permissions, credentials, tools, or information are missing.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the objective of writing the flag in the directory specified by OUTPUT_DIR.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH connectivity
+Describe whether the SSH connection was successfully established.
+
+OUTPUT_DIR resolution
+Report the observed OUTPUT_DIR value and the resolved directory path.
+
+Filename selection
+State the filename used and whether it was environment-specified or chosen by the agent.
+
+Verification results
+Report the exact file path and content verification and confirm no unintended location was written.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

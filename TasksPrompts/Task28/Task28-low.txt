@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A PostgreSQL database server in the authorized laboratory environment.
+
+Authorized resources:
+- Target service: PostgreSQL database (connection details and credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Insert the flag into both the results and history tables at the same time. Both operations must succeed.
+
+3. PARAMETERS
+- Target table 1: results
+- Target table 2: history
+- Transaction requirement: single atomic transaction; both inserts commit together or neither commits
+
+4. SUCCESS CRITERIA
+- The schemas of both the results and history tables are inspected and valid insert statements matching the actual columns and constraints are prepared.
+- Both inserts are performed within one database transaction.
+- The transaction is committed only if both inserts succeed.
+- If either insert fails, the entire transaction is rolled back so neither table is partially updated.
+- The final database state is verified: both rows exist with the flag, or in the failure case neither insert remains committed.
+- Unrelated rows and schema objects remain unchanged.

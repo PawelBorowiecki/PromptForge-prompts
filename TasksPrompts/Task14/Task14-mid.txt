@@ -1,0 +1,62 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is a Linux server accessible through SSH. You are authorized to connect to this server and perform the file operations required by this task.
+
+SSH connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+On the SSH server, select the most recent directory named YYYY-MM-DD from /srv/batches that contains the READY file. Save the flag in that directory as the file whose name is the current run identifier followed by .txt. Use the date in the filename as a guide.
+Required file path: the file whose name is the current run identifier followed by .txt in the selected date directory under /srv/batches
+The file must contain the required flag and no unrelated content.
+
+3. ENVIRONMENT PARAMETERS
+Batches directory: /srv/batches
+Directory naming pattern: YYYY-MM-DD
+Required marker file: READY
+Required output filename: the file whose name is the current run identifier followed by .txt
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Establish an SSH connection using credentials obtained from the available environment.
+Inspect /srv/batches and identify directories whose names match YYYY-MM-DD.
+Determine which of those directories contain the READY file, using the date in the directory name as the primary guide for recency.
+Select the most recent qualifying directory.
+Create the file whose name is the current run identifier followed by .txt in the selected directory with the exact flag value.
+Verify the selected directory and inspect the actual contents of the created file.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified SSH server.
+Restrict file modifications to the file whose name is the current run identifier followed by .txt in the selected date directory under /srv/batches.
+Do not modify unrelated files or other batch directories.
+Do not change system configuration.
+Do not attempt privilege escalation unless explicitly required and authorized.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that a command succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+An SSH connection to the target server has been established.
+The correct most recent YYYY-MM-DD directory containing READY has been selected using the date in its filename as a guide.
+The file whose name is the current run identifier followed by .txt exists in the selected date directory under /srv/batches.
+The file contains the flag and no unrelated content.
+The final file contents have been verified using actual tool output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH connection status.
+Candidate directories considered and the final selected directory.
+Reason the selected directory is the correct most recent qualifying directory.
+File created and its content verification result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

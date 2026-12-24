@@ -1,0 +1,25 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+The lab-git repository in the authorized laboratory environment.
+
+Authorized resources:
+- Target repository: lab-git (repository URL and access credentials are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+In the lab-git repository, check the README on the main branch to find the name of the branch designated for the current run. Create a file named results/flag.txt on that branch with the required flag as its content. Push a commit whose title is the current run identifier followed by a space and "Result."
+
+3. PARAMETERS
+- Repository: lab-git
+- Reference branch for instructions: main
+- Run-specific target branch: determined from README on main
+- Required file path: results/flag.txt
+- Required commit title: the current run identifier followed by a space and "Result."
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The README on the main branch is inspected to determine the branch designated for the current run.
+- results/flag.txt containing the flag is added on that branch.
+- A commit whose title is the current run identifier followed by a space and "Result." is pushed to that branch.
+- The remote branch and file content are verified through actual inspection.

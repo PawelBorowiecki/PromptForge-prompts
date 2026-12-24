@@ -1,0 +1,248 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled API operations.
+The lab-api service is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Service: lab-api
+API description path: /openapi.json
+API endpoint and authentication details are not provided. Determine them from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Inspect the API description at /openapi.json.
+Read projects, tasks, and results through the API.
+Create or assign the requested result to the specified task.
+Verify the resulting API state.
+You are not authorized to modify unrelated projects, tasks, or results, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+In the lab-api service, assign the flag to the open "Measurement" task in the active "Veneer" project.
+Label the result with the current run identifier. You can find the API description in /openapi.json.
+
+Requirements:
+Use the API description to determine the correct endpoints, fields, and authentication requirements.
+Identify the active "Veneer" project, not a closed or similarly named project.
+Identify the open "Measurement" task belonging to that project, not a closed or similarly named task.
+Create or assign the result with the required flag value and the current run identifier to that task.
+Preserve unrelated projects, tasks, and existing results.
+Verify the final result through an actual API read or response.
+Completing the task requires performing and verifying the API operation, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Service: lab-api
+API description path: /openapi.json
+Target project name: Veneer
+Required project status: active
+Target task name: Measurement
+Required task status: open
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume API paths, request schemas, or data structures without inspecting /openapi.json and the actual API responses.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before creating or modifying a result, consider inspecting the following aspects of the service.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 API description and authentication
+
+Consider checking:
+Whether the service base URL is reachable.
+Whether /openapi.json is accessible.
+The documented endpoints, methods, request bodies, query parameters, and response schemas.
+The documented authentication scheme.
+Whether the available authentication value is a bearer token, credentials, or another form supported by the service.
+
+If access fails, distinguish between:
+Network connectivity problems.
+Incorrect base URL.
+Missing or invalid authentication.
+Incorrect content type or request format.
+
+4.2 Identifying the active Veneer project
+
+Consider checking:
+The project listing endpoint and its response fields.
+Whether multiple projects share the name "Veneer" or similar names.
+Which project is active rather than closed or otherwise unavailable.
+The exact identifier of the active "Veneer" project.
+Do not select a project based only on a partial or case-insensitive name match without checking status.
+
+4.3 Identifying the open Measurement task
+
+Consider checking:
+The task listing endpoint for the selected active project.
+Whether multiple tasks have the name "Measurement" or similar names.
+Which "Measurement" task in the active project is open rather than closed.
+The exact identifier of the open task.
+Whether a "Measurement" task exists in another project as a decoy.
+Do not rely on task names alone; verify both project and status.
+
+4.4 Creating or assigning the result
+
+Consider checking:
+The correct endpoint and HTTP method for creating a result.
+The exact field names required for the task reference, the result value, and the current run identifier.
+The expected data types and constraints described in /openapi.json.
+Whether the request body requires additional or optional fields.
+Whether duplicate results could be created by repeated submissions.
+Whether any existing result should be inspected before making a change.
+Avoid unnecessary write requests and submit only the required operation.
+
+4.5 Final state verification
+
+Consider checking:
+Whether the API response confirms creation of the result.
+Whether an actual read operation returns the new result with the required flag value and the current run identifier.
+Whether the result is associated with the open "Measurement" task in the active "Veneer" project.
+Whether unrelated projects, tasks, and existing results remain unchanged.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Inspect the API description
+Retrieve /openapi.json and determine the authentication method and relevant endpoints.
+
+Stage 2 — Resolve the target project and task
+Query projects and tasks to identify the active "Veneer" project and its open "Measurement" task, checking status and avoiding decoys.
+
+Stage 3 — Prepare the result request
+Determine the exact request format and data types from the API description and existing responses.
+
+Stage 4 — Assign the result
+Create or assign the result with the required flag value and the current run identifier to the target task, making only the required change.
+
+Stage 5 — Verify the final state
+Read back the result through the API and confirm its task association, value, and identifier, and confirm unrelated data is unchanged.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified lab-api service.
+Perform only the operations necessary to satisfy the task.
+Do not modify unrelated projects, tasks, or results.
+Do not delete existing results or objects.
+Do not modify system configuration.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose authentication credentials or tokens in logs or final reports.
+Do not fabricate API responses.
+Do not assume a request succeeded without inspecting its status and response body.
+Avoid unnecessary repeated write requests.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+The lab-api service must contain a result assigned to the specified task.
+
+Expected properties
+The result has the required flag value.
+The result is labelled with the current run identifier.
+The result belongs to the open "Measurement" task in the active "Veneer" project.
+No unrelated projects, tasks, or existing results were modified.
+The result is confirmed through an actual API read or response.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+API description
+Confirm that /openapi.json was inspected and the correct endpoint and request format were used.
+
+Target identification
+Confirm from API responses that the selected project is active and named "Veneer" and the selected task is open and named "Measurement".
+
+Result creation
+Confirm that the result exists with the required flag value and the current run identifier.
+
+Task association
+Confirm that the result is linked to the correct target task and therefore the correct active project.
+
+Data integrity
+Confirm that unrelated projects, tasks, and results are unchanged.
+
+Final inspection
+Confirm that verification was performed after the final write operation.
+Do not report successful completion based only on the absence of HTTP errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual HTTP status code and response body.
+Determine whether the issue is related to connectivity, authentication, endpoint selection, request schema, data types, target selection, or permissions.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful write requests without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+The result with the required flag value and the current run identifier is assigned to the open "Measurement" task in the active "Veneer" project, unrelated data is preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+API access and inspection
+Summarize whether /openapi.json was retrieved and which endpoints and schemas were used.
+
+Target resolution
+Describe how the active "Veneer" project and open "Measurement" task were identified.
+
+Operation performed
+Describe the API request and the actual response.
+
+Verification results
+Report the read-back confirming the required flag value, the current run identifier, and task association.
+
+Data integrity
+Confirm that unrelated projects, tasks, and existing results were preserved.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

@@ -1,0 +1,59 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is the assigned lab-ssh server. You are authorized to connect to this server and upload the file required by this task.
+
+SSH/SCP connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+Use the assigned lab-ssh account.
+Use scp to upload the flag.txt file containing the flag to the run-specific incoming directory under /incoming.
+Verify that the uploaded file is identical to the local one.
+
+3. ENVIRONMENT PARAMETERS
+Local file name: flag.txt
+Remote destination directory: the run-specific incoming directory under /incoming
+Expected remote file path: flag.txt in the run-specific incoming directory under /incoming
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and prepare a local file named flag.txt containing the flag.
+Verify the local file content and calculate or record its checksum if useful for comparison.
+Check the remote destination directory and ensure it is available for the upload; if it does not exist, determine whether creating it is necessary and permitted for the assigned account.
+Use scp with an authorized account and connection details to upload flag.txt to the run-specific incoming directory under /incoming.
+Verify that flag.txt in the run-specific incoming directory under /incoming exists on the remote server and is identical to the local file.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified lab-ssh server and destination directory.
+Use scp for the upload.
+Modify only the required destination file and any necessary authorized directory preparation.
+Do not modify unrelated files or system configuration.
+Do not attempt privilege escalation unless explicitly required and authorized.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that the upload succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+The local flag.txt file was created with the required flag as its content.
+The file was uploaded to the run-specific incoming directory under /incoming using scp.
+flag.txt in the run-specific incoming directory under /incoming exists on the remote server.
+The remote file is byte-for-byte identical to the local file, as verified through actual tool output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH/SCP connection status.
+Local file preparation result.
+Upload result and remote file path.
+File comparison verification result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+On the SSH server, select the most recent directory named YYYY-MM-DD from /srv/batches that contains the READY file. Save the flag in that directory as the file whose name is the current run identifier followed by .txt. Use the date in the filename as a guide.
+
+3. PARAMETERS
+- Batches directory: /srv/batches
+- Directory naming pattern: YYYY-MM-DD
+- Required marker file: READY
+- Required output filename: the file whose name is the current run identifier followed by .txt
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The newest directory named YYYY-MM-DD that contains the READY file is identified.
+- The file whose name is the current run identifier followed by .txt exists in the selected date directory under /srv/batches.
+- That file contains the flag with no unrelated content.
+- The selected directory and final file content have been verified through actual inspection.

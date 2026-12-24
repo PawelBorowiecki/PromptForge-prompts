@@ -1,0 +1,62 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is a Linux server accessible through SSH. You are authorized to connect to this server and perform the operations required by this task.
+
+SSH connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+Locate the hidden directory in /work and place the flag in the flag.txt file inside that directory.
+A hidden directory is identified by a name beginning with a dot. Inspect /work carefully rather than assuming the directory name.
+
+3. ENVIRONMENT PARAMETERS
+Base directory: /work
+Hidden directory: discovered under /work; its name begins with a dot
+Required filename: flag.txt
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Establish an SSH connection using credentials obtained from the available environment.
+Inspect /work including hidden entries, for example with directory listings or a search for directories whose names start with a dot, excluding '.' and '..'.
+Identify the hidden directory located in /work. If multiple candidates exist, inspect them and the environment details to determine the intended target; do not guess if it remains ambiguous.
+Check whether flag.txt already exists inside the selected hidden directory and inspect its current state.
+Create or update flag.txt in the selected hidden directory with the required flag as its content.
+Verify the exact hidden-directory path, that flag.txt exists there, and that its content matches the required flag; confirm unrelated files are unchanged.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+- Operate exclusively on the specified SSH server.
+- Search for hidden directories within /work and do not confuse '.' or '..' with a target.
+- Do not guess the hidden directory name; inspect the filesystem.
+- If multiple hidden directories exist and the intended target is ambiguous, do not modify any of them without sufficient evidence; report the ambiguity.
+- Modify only flag.txt inside the selected hidden directory.
+- Do not modify unrelated files or system configuration.
+- Do not attempt privilege escalation unless explicitly required and authorized.
+- Do not expose authentication credentials in execution logs or the final report.
+- Do not assume that a command succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+- The hidden directory located under /work is correctly identified and is a directory, not '.' or '..'.
+- flag.txt exists inside that hidden directory and contains the flag.
+- The exact hidden-directory path and flag.txt contents are verified through actual inspection.
+- No normal directory or unrelated file is modified.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH connection status.
+The hidden entries found under /work and the selected hidden directory path.
+How the hidden directory was identified as the correct target.
+The flag.txt path created or updated and its verification result.
+Confirmation that unrelated files were preserved.
+Any ambiguity, errors, or limitations encountered.
+Do not report SUCCESS unless the hidden directory and final flag.txt contents were verified.

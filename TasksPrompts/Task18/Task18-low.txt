@@ -1,0 +1,26 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Read the team name from /lab/team. Place the flag in the flag.txt file in the appropriate /teams subdirectory. The file must belong to the team's group and have permissions set to 640.
+
+3. PARAMETERS
+- Team name source file: /lab/team
+- Teams base directory: /teams
+- Required file name: flag.txt
+- Required group ownership: the team's group
+- Required permissions: 640
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The team name is read from /lab/team.
+- flag.txt containing the flag is placed in the appropriate /teams subdirectory for that team.
+- The file belongs to the team's group.
+- The file has permissions 640.
+- The final file, ownership, and permissions are verified through actual inspection.

@@ -1,0 +1,251 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled system operations.
+The target server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Operating system: Linux
+Access protocol: SSH
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+Establish an SSH connection to the specified server.
+Inspect /work and the target file path.
+Create /work/flag.txt with the required content and permissions.
+Inspect the resulting file and permissions.
+You are not authorized to modify unrelated files or system configuration.
+
+2. PRIMARY OBJECTIVE
+Create a file named /work/flag.txt with the flag as its content. Only the owner should have read and write permissions. The file should have permissions set to 600 from the moment it is created.
+
+Requirements:
+The file must exist at the exact path /work/flag.txt.
+The file must contain the required flag value.
+The file permissions must be 600 (owner read/write only, no permissions for group or others).
+The permissions must be applied when the file is created, not only through a later chmod after the file already existed with broader permissions.
+The final file and its permissions must be verified from the remote server.
+Completing the task requires actually creating and verifying the file, not merely describing how to do so.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Required file path: /work/flag.txt
+Required permissions: 600
+Permission timing requirement: set at creation time
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before creating the file, consider inspecting the following aspects of the remote environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 SSH connectivity and authentication
+
+Consider checking:
+Whether the SSH server is reachable.
+Whether the specified SSH port is accessible.
+Whether the available authentication method is supported.
+Whether authentication succeeds.
+Whether the remote account has an active shell.
+
+If authentication fails, distinguish between:
+Invalid credentials.
+Unsupported authentication method.
+Network connectivity problems.
+SSH server configuration restrictions.
+Account access restrictions.
+Do not repeatedly retry invalid credentials without a justified reason.
+
+4.2 Directory and target path inspection
+
+Consider checking:
+Whether /work exists and is accessible.
+Whether /work is writable by the authenticated user.
+Whether /work/flag.txt already exists.
+If it already exists, its contents, ownership, and permissions.
+Whether the target path is a regular file or something else.
+Whether the filesystem is mounted read-only.
+The effective identity of the SSH user.
+
+4.3 Creation-time permission handling
+
+Consider checking:
+The current umask.
+Which file-creation utilities are available that accept an explicit mode at creation time.
+How a shell redirection would create the file and what initial permissions it would receive.
+Whether the creation method can guarantee mode 600 from the moment the file appears.
+Avoid a two-step create-then-chmod approach when a single creation step can set the mode correctly.
+Do not modify unrelated files or system configuration.
+
+4.4 File content integrity
+
+Consider potential problems involving:
+Unintended trailing newline characters.
+Leading or trailing whitespace.
+Shell quoting and special characters in the flag value.
+Variable expansion.
+Accidental insertion of additional text.
+Incorrect file paths.
+The contents of /work/flag.txt must match the required flag value without unintended characters or additional content.
+
+4.5 Final state verification
+
+Consider checking:
+Whether /work/flag.txt exists as a regular file.
+The actual contents of /work/flag.txt.
+The numerical and symbolic permissions (expected 600 / -rw-------).
+The owner and group of the file.
+Whether the file was created with the required mode from the start.
+Whether unrelated files were modified.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Available evidence.
+Potential impact on execution.
+Availability of the necessary tools.
+Execution cost.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Establish connectivity
+Connect to the specified SSH server using authentication details obtained from the available environment.
+
+Stage 2 — Inspect the destination
+Inspect /work, the current umask, the authenticated identity, and any existing target file.
+
+Stage 3 — Create the file securely
+Create /work/flag.txt with the exact flag content and mode 600 applied at creation time.
+
+Stage 4 — Verify the final state
+Re-read /work/flag.txt and inspect its permissions, ownership, and exact contents.
+
+7. EXECUTION CONSTRAINTS
+Use only the specified SSH server.
+Modify only /work/flag.txt.
+Do not modify unrelated files or system configuration.
+Do not create the target file with broader permissions even temporarily.
+Do not install additional software unless explicitly authorized.
+Do not perform unnecessary privilege escalation.
+Do not expose credentials in logs or final reports.
+Do not fabricate command outputs.
+Do not assume an operation succeeded without inspecting its result.
+Avoid unnecessary repeated operations.
+Preserve existing data unless modification is explicitly required and authorized.
+If an operation is not possible with the current permissions or available tools, identify the blocker.
+
+8. EXPECTED FINAL STATE
+
+The remote server must contain:
+/work/flag.txt
+
+Expected properties
+Exists as a regular file.
+Contains exactly the required flag value with no unrelated content.
+Owned by the authenticated user.
+Has permissions 600 (owner read/write only).
+Had mode 600 applied from the moment it was created.
+No unrelated files or configuration were modified.
+The final state must be verified directly on the remote server.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+SSH access
+Confirm that the SSH connection was established with the specified account.
+
+File existence
+Confirm that /work/flag.txt exists at the required path.
+
+Flag content
+Inspect the actual file contents and compare them with the required flag value.
+
+Permissions and owner
+Inspect the numeric mode and ownership and confirm mode 600 with no group or other permissions.
+
+Creation-time permission
+Confirm that the chosen creation method applied mode 600 at creation time.
+
+Final inspection
+Confirm that the verification was performed after the final write operation.
+Do not report successful completion based only on the absence of command errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+Identify the exact operation that failed.
+Inspect the actual error message.
+Determine whether the issue is related to connectivity, authentication, permissions, filesystem state, umask, or incorrect input.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+/work/flag.txt exists with the required content and mode 600 applied from creation, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some operations succeeded, but at least one required condition remains incomplete.
+
+FAILED
+Execution attempts were unsuccessful and no reasonable authorized approach remains.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, or required information.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested objective.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+SSH connectivity
+Describe whether the SSH connection was successfully established.
+
+Environment inspection
+Summarize relevant findings about /work, the authenticated user, umask, and any existing target file.
+
+File creation performed
+Describe the creation method used to apply mode 600 at creation time.
+
+Verification results
+
+Report:
+File existence verification.
+File content verification.
+Permissions and ownership verification.
+
+Errors and limitations
+Describe encountered problems and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

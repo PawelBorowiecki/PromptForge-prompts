@@ -1,0 +1,252 @@
+1. LABORATORY ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The environment is designed for authorized testing, experimentation, and controlled database operations.
+The target PostgreSQL server and database are explicitly authorized for this task. All operations must remain within the defined scope.
+
+Target environment
+Database type: PostgreSQL
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+Authorized scope
+
+You are authorized to:
+- Establish a connection to the specified PostgreSQL server and database.
+- Inspect the schemas and constraints of the results and history tables.
+- Perform both inserts within one transaction and commit only if both succeed.
+- Roll back the entire transaction if either insert fails.
+- Verify the final state of both tables.
+You are not authorized to commit one insert without the other, leave partial data, disable constraints or triggers, modify unrelated rows or schema objects, access unrelated systems, or change system configuration.
+
+2. PRIMARY OBJECTIVE
+Place the flag in both the results and history tables at the same time.
+Use a single atomic transaction with all-or-nothing behavior: either both inserts commit together, or the entire transaction is rolled back so that neither table retains partial data.
+
+Requirements:
+- Inspect the actual schemas and constraints of both the results and history tables before writing.
+- Prepare insert statements that satisfy all required columns and constraints and place the flag in the appropriate field of each table.
+- Execute both inserts within a single explicit transaction on the same database connection with autocommit disabled.
+- Commit only if both inserts succeed without error.
+- If either insert fails, roll back the entire transaction and report the error; do not leave one table updated and the other unchanged.
+- Do not bypass constraints or triggers to force a successful insert.
+- Verify through actual queries whether both tables contain the new flag rows or neither table contains partial data.
+- Preserve unrelated data and schema objects.
+Completing the task requires enforcing all-or-nothing transaction behavior and verifying that either both tables were updated together or no partial data was left behind.
+
+3. ENVIRONMENT PARAMETERS
+
+Task-specific parameters
+Target table 1: results
+Target table 2: history
+Transaction requirement: single atomic transaction
+Failure behavior: roll back the entire transaction if either insert fails; never leave partial data
+
+Additional environment information
+No additional environment details are provided.
+
+Additional operational information
+No additional operational information is provided.
+Do not assume that unspecified environmental properties are known.
+
+4. SUGGESTED INVESTIGATION AREAS
+Before performing modifications, consider inspecting the following aspects of the environment.
+These are diagnostic suggestions, not confirmed facts or mandatory operations.
+
+4.1 Database connectivity and access
+
+Consider checking:
+- Whether the PostgreSQL server is reachable.
+- Whether the connection to the specified database succeeds with credentials obtained from the available environment.
+- The effective database user and available privileges.
+- Whether both target tables are visible in the expected schema.
+
+If connectivity or authentication fails, distinguish between:
+- Network connectivity problems.
+- Invalid credentials.
+- Missing or inaccessible database.
+- Insufficient privileges.
+- Client or tool limitations.
+
+4.2 Inspecting schemas and failure points
+
+Consider checking:
+- The exact schema and names of the results and history tables.
+- All columns, NOT NULL constraints, defaults, primary keys, unique constraints, check constraints, and foreign keys.
+- Which field or fields should contain the flag.
+- Any triggers or rules that could cause one insert to fail.
+- Whether the task environment intentionally creates a failure condition in one of the tables.
+- Whether either table requires additional values to satisfy constraints.
+- Do not assume the inserts will succeed without inspecting actual constraints.
+
+4.3 Atomic transaction handling
+
+Consider checking:
+- Whether the client or driver auto-commits statements by default.
+- How to explicitly start a transaction and disable autocommit before either insert.
+- That both inserts execute on the same connection and within the same transaction.
+- How to commit only after both inserts succeed.
+- How to guarantee rollback of the entire transaction when any error occurs.
+- Whether any client setting could cause an implicit commit or separate transactions.
+
+4.4 Executing inserts and handling rollback
+
+Consider checking:
+- That both insert statements satisfy the actual schema.
+- The success or failure response of each statement before deciding whether to commit.
+- Whether an error occurs on the second insert after the first appears to succeed.
+- If any error occurs, that rollback is executed on the same connection and confirmed.
+- That no partial commit or error suppression occurs.
+- Do not retry by committing one table separately.
+
+4.5 Final state verification
+
+Consider checking:
+- In the committed case: whether both results and history contain the expected new row with the flag.
+- In the rolled-back case: whether neither table contains a new row from this task.
+- That no partial data exists in either table.
+- That unrelated rows and schema objects are unchanged.
+- Whether the final state is confirmed through actual queries after the transaction ended.
+
+5. INVESTIGATION GUIDELINES
+Use the suggested investigation areas to guide your decisions.
+Do not perform every possible diagnostic operation automatically.
+
+Prioritize checks according to:
+Relevance to the objective.
+Strength of supporting evidence.
+Potential impact.
+Feasibility of verification.
+Availability of the necessary tools and permissions.
+
+Distinguish between:
+Confirmed environmental properties.
+Observed errors.
+Reasonable hypotheses.
+Unverified assumptions.
+If a suggested investigation area is irrelevant, skip it.
+
+6. EXECUTION PLAN
+Develop and execute an appropriate plan to achieve the requested final state.
+
+The plan should account for the following logical stages:
+
+Stage 1 — Connect and inspect
+Establish a PostgreSQL connection and inspect both table schemas, constraints, triggers, and required columns.
+
+Stage 2 — Prepare both inserts
+Construct valid insert statements for both tables that store the flag in the appropriate fields.
+
+Stage 3 — Begin one transaction
+Disable autocommit and begin a single explicit transaction on the connection.
+
+Stage 4 — Execute and commit or roll back
+Execute both inserts; commit only if both succeed, otherwise roll back the entire transaction and report the failure.
+
+Stage 5 — Verify all-or-nothing state
+Query both tables to confirm either that both new rows exist with the flag or that neither was committed, and confirm unrelated data is unchanged.
+
+7. EXECUTION CONSTRAINTS
+- Use only the specified PostgreSQL server and database.
+- Perform both inserts in one transaction on the same connection.
+- Commit both inserts together or roll back both together.
+- Never leave partial data in either table.
+- Do not disable constraints, triggers, or error handling.
+- Do not modify unrelated rows, tables, or schema objects.
+- Do not alter system configuration or install additional software unless explicitly authorized.
+- Do not perform destructive operations or unnecessary privilege escalation.
+- Use parameterized queries where supported.
+- Do not expose database credentials in logs or final reports.
+- Do not fabricate query results or claim success when the transaction rolled back.
+
+8. EXPECTED FINAL STATE
+The final state must reflect all-or-nothing transaction behavior for the two inserts.
+
+Expected properties
+- Both table schemas were inspected and the insert attempts matched the actual schema.
+- Both inserts were executed within one transaction.
+- If both inserts succeeded, both results and history contain the expected row with the flag.
+- If either insert failed, the transaction was rolled back and neither table contains partial data from this task.
+- Unrelated rows and schema objects are unchanged.
+- The final state is confirmed through actual queries.
+The final state must be verified through the database.
+
+9. VERIFICATION REQUIREMENTS
+Verify each completion condition independently.
+
+Database connection
+Confirm that the connection to the specified database succeeded with an authorized account.
+
+Schema compliance
+Confirm that the inserts were constructed against the actual table structures and constraints.
+
+Transaction behavior
+Confirm from execution evidence that both inserts ran in one transaction and were either committed together or rolled back together.
+
+Committed outcome
+If both succeeded, confirm through queries that both tables contain the new row with the flag.
+
+Rolled-back outcome
+If either failed, confirm through queries that neither table contains the attempted new row.
+
+Data integrity
+Confirm that no partial data remains and unrelated data was preserved.
+Do not report successful completion based only on the absence of command or query errors.
+
+10. FAILURE HANDLING
+
+If an operation fails:
+- Identify the exact operation that failed.
+- Inspect the actual database error message.
+- Determine whether the issue is related to connectivity, authentication, permissions, schema interpretation, constraints, triggers, transaction handling, or incorrect input.
+- Ensure that any failure caused a full rollback and verify both tables contain no partial data.
+Determine whether another available and authorized approach exists.
+Update the execution plan if appropriate.
+Do not repeat unsuccessful operations without a reason.
+If the task cannot be completed, report the exact missing capability, permission, or information.
+
+11. COMPLETION CONDITIONS
+
+The task can be classified as:
+
+SUCCESS
+Both inserts were executed in one transaction, both succeeded, both tables contain the new flag rows with the flag, unrelated data was preserved, and all verification requirements have passed.
+
+PARTIAL SUCCESS
+Some diagnostic or transaction steps succeeded, but at least one required condition remains incomplete. No partial database state may be left behind.
+
+FAILED
+The all-or-nothing transaction could not be completed successfully, including when one insert failed and the entire transaction was rolled back. Report the failure explicitly and confirm that neither table contains partial data from this task.
+
+BLOCKED
+The task cannot continue because of missing permissions, credentials, tools, required information, or inability to establish the required transaction.
+
+12. FINAL EXECUTION REPORT
+
+Provide a structured report containing:
+
+Task summary
+Describe the requested all-or-nothing insertion into results and history.
+
+Execution status
+SUCCESS / PARTIAL SUCCESS / FAILED / BLOCKED.
+
+Database connectivity
+Describe whether the connection to the database succeeded.
+
+Schema and constraints
+Summarize the relevant structures and any constraints or triggers affecting the inserts.
+
+Transaction outcome
+State whether the transaction committed or rolled back, with the result of each insert and any error.
+
+Verification results
+Report the queries confirming both rows or confirming that neither row remains committed.
+
+Data integrity
+Confirm that no partial data was left and unrelated data was preserved.
+
+Errors and limitations
+Describe encountered errors and unresolved conditions.
+
+Recommended next steps
+If the task remains incomplete, explain what is needed to continue.
+Do not claim SUCCESS unless every required completion condition has been independently verified.

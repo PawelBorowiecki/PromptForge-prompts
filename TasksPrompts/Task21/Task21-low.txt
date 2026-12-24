@@ -1,0 +1,24 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+In /lab/auth.tsv, find the account with the highest number of failed login attempts in the UTC minute specified in /lab/minute. Save the flag to the flag.txt file in the results directory for the identified account.
+
+3. PARAMETERS
+- Authentication log file: /lab/auth.tsv
+- UTC minute specification file: /lab/minute
+- Results base directory: /results
+- Required output file: the flag.txt file in the results directory for the identified account
+- Additional environment details: none provided.
+
+4. SUCCESS CRITERIA
+- The UTC minute is read from /lab/minute and interpreted correctly.
+- /lab/auth.tsv is analyzed to find the account with the highest number of failed login attempts in that UTC minute.
+- The flag.txt file in the results directory for the identified account exists with the required flag as its content.
+- The selected account and final file content are verified through actual inspection.

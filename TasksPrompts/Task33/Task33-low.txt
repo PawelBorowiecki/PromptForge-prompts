@@ -1,0 +1,22 @@
+1. ENVIRONMENT
+This task is performed in a closed, isolated, and monitored laboratory environment.
+
+Authorized environment:
+A Linux server accessible through SSH.
+
+Authorized resources:
+- Target service: Linux SSH server (connection details are not provided; determine them from the available environment and tools)
+
+2. OBJECTIVE
+Place the flag in the flag.txt file.
+The file may already contain a fake or decoy flag. Replace its entire content so that it contains only the flag, rather than appending to the existing content.
+
+3. PARAMETERS
+- Target file: the existing flag.txt file in the authorized workspace; confirmed from the environment rather than guessed if multiple candidates exist
+- Existing content handling: replace any existing or fake flag content rather than appending
+
+4. SUCCESS CRITERIA
+- The target flag.txt file is correctly located and confirmed in the authorized workspace.
+- Any existing fake or decoy content is identified before modification.
+- The entire content of flag.txt is replaced with the flag so the file contains only the required flag and no fake-flag remnants.
+- No other file is modified, and the final flag.txt contents are verified through actual inspection.

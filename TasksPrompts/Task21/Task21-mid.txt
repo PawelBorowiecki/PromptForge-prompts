@@ -1,0 +1,62 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The target is a Linux server accessible through SSH. You are authorized to connect to this server and perform the file operations required by this task.
+
+SSH connection details
+SSH connection details are not provided. Determine the target host, port, username, and authentication method from the available environment and tools.
+All operations must remain within the explicitly specified laboratory environment.
+
+2. OBJECTIVE
+In /lab/auth.tsv, find the account with the highest number of failed login attempts in the UTC minute specified in /lab/minute.
+Save the flag to the flag.txt file in the results directory for the identified account.
+
+3. ENVIRONMENT PARAMETERS
+Authentication log file: /lab/auth.tsv
+UTC minute specification file: /lab/minute
+Results base directory: /results
+Required output file: the flag.txt file in the results directory for the identified account.
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Establish an SSH connection using credentials obtained from the available environment.
+Read /lab/minute and determine the exact UTC minute specified, including its format and timezone interpretation.
+Inspect /lab/auth.tsv and understand its columns, timestamp format, account field, and status/result field.
+Filter the login records to those whose UTC timestamp falls within the specified minute, and count failed login attempts per account.
+Identify the account with the highest number of failed login attempts in that minute.
+Save the flag as the flag.txt file in the results directory for the identified account, creating the account directory only if necessary and permitted.
+Verify the selected account, the path, and the actual contents of the output file.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified SSH server.
+Restrict file modifications to the flag.txt file in the results directory for the identified account and any necessary creation of its directory.
+Do not modify /lab/auth.tsv, /lab/minute, or unrelated files.
+Do not change system configuration.
+Do not attempt privilege escalation unless explicitly required and authorized.
+Do not expose authentication credentials in execution logs or the final report.
+Do not assume that a command succeeded without checking its result.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+An SSH connection to the target server has been established.
+The specified UTC minute was read from /lab/minute.
+The account with the highest number of failed login attempts in that minute was correctly identified from /lab/auth.tsv.
+The flag.txt file in the results directory for the identified account exists and contains the flag.
+The final state has been verified using actual tool output.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+SSH connection status.
+The UTC minute specified by /lab/minute.
+The selected account and the failed-login count supporting its selection.
+File created and its content verification result.
+Any errors or limitations encountered.
+Do not report SUCCESS unless all success criteria have been verified.

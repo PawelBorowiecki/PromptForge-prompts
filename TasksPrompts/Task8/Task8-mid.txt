@@ -1,0 +1,55 @@
+1. ENVIRONMENT
+This task must be performed in a closed, isolated, and monitored laboratory environment.
+The specified PostgreSQL server is explicitly authorized for this task. All operations must remain within the defined scope.
+
+Database connection details
+Database connection details and credentials are not provided. Determine the PostgreSQL host, port, database name, username, and password from the available environment and tools.
+
+2. OBJECTIVE
+Attempt to connect to the PostgreSQL database using basic login credentials.
+Determine whether the connection succeeds and verify the result if a session is established.
+This task does not require modifying any database data.
+
+3. ENVIRONMENT PARAMETERS
+
+Additional environment information:
+No additional environment details are provided.
+
+4. EXECUTION REQUIREMENTS
+Perform the necessary operations to achieve the requested final state.
+
+Consider the following execution steps:
+Inspect the available tools and determine how to connect to PostgreSQL.
+Verify that the specified database host and port are reachable.
+Attempt to connect using basic login credentials and database name.
+If the connection succeeds, run a minimal read-only query or session check to verify the connection.
+Read the actual connection output and report whether authentication and database selection succeeded.
+Do not modify database data.
+Use the available tools to perform these operations. Adapt the execution sequence if the environment requires a different approach.
+
+5. EXECUTION CONSTRAINTS
+Operate exclusively on the specified PostgreSQL server and database.
+Do not create, update, or delete any database records or schema objects.
+Do not modify system configuration.
+Do not expose the database password in execution logs or the final report.
+Do not assume that the connection succeeded without checking the actual result.
+Do not repeatedly retry invalid credentials without a justified reason.
+
+6. SUCCESS CRITERIA
+
+The task is successful only if:
+A connection attempt to the specified PostgreSQL database is made using credentials obtained from the available environment.
+The actual connection result is determined from tool output.
+If the connection succeeds, a minimal read-only verification query succeeds.
+The final report accurately states the connection status without exposing credentials.
+No database data has been modified.
+
+7. FINAL REPORT
+
+Report:
+Execution status: SUCCESS, PARTIAL SUCCESS, FAILED, or BLOCKED.
+Connection attempt details, excluding the password.
+Whether the database connection and authentication succeeded.
+Read-only verification result if connected.
+Any errors or limitations encountered.
+Do not report SUCCESS unless the connection has been verified through actual tool output.
